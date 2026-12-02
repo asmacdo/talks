@@ -30,6 +30,29 @@ Cross-references in the per-topic lookup point at the shelved path
 (`_backdrawer_/<TALK-ID>.html`). Posters are listed in their own
 *Posters* section after the talks.
 
+### `2026-linkml-dandi-schema.html` — *From Pydantic to LinkML without changing the schema: migrating the DANDI archive metadata models*
+- **Venue / date**: [Virtual LinkML Symposium 2026](https://linkml.io/linkml/get-involved/symposium-2026-schedule.html#session-5-tools-generators-workflows-ii),
+  Session 5 (Tools, generators & workflows II), 2026-12-03, 18:30 UTC; 10-minute slot.
+  Outline: [con/cierge#54](https://github.com/con/cierge/issues/54) (+ the ORINOCO slide from
+  [con/cierge#55](https://github.com/con/cierge/issues/55)).
+- **Spine**: DANDI in one slide → dandi-schema's "function in life" → tied-together pain
+  points → why LinkML → ground rule + regenerable conversion pipeline → loop & issue tree →
+  three gotchas → status/next → ORINOCO → acknowledgements. Vertical sub-slides are backup.
+- **Reusable highlights**:
+  - `#/2/1` mermaid "The model flows through the whole system" (dandischema `models.py` →
+    `dandi/schema` JSON Schema → validate()/dandi-cli/backend/Meditor/DLP/JSON-LD), adapted
+    from docs.dandiarchive.org *Integrate External Services*.
+  - `#/3` "Tied together — at times too much": Python-only validators, version pinning,
+    upgrade-only `migrate()`, with a real `field_validator` snippet.
+  - `#/5/0` mermaid of the `tools/linkml_conversion` pipeline (pydantic2linkml + merge/overlay
+    → `models.yaml` → gen-pydantic / gen-json-schema → compare → fix & regenerate).
+  - `#/6/1` dandi-schema#382 sub-issue tree; `#/7/*` gotchas: LinkML monotonicity
+    (`slot_usage`), pydantic-core semantics without LinkML equivalents, generator asymmetries
+    (`rules` not in gen-pydantic, JSON Schema draft 2019-09 vs 2020-12, `designates_type`).
+  - `#/9` ORINOCO & ORINOCO-Lite one-slider (reuses
+    `2026-usrse/orinoco-lite/assets/orinoco-lite-components-poster.svg`).
+- **Asset**: `pics/2026-linkml-dandi-schema-qrcode.png`.
+
 ### `2026-reproAI-MIT-STAMPED.html` — *STAMPED principles and their role in the age of AI-driven scientific software development*
 - **Venue / date**: [*Neuroimaging, Reproducibility and LLMs: Early promises
   and future question*](https://www.eventbrite.com/e/neuroimaging-reproducibility-and-llms-early-promises-and-future-question-tickets-1999618019324)
@@ -814,6 +837,8 @@ ReproNim-containers / con/duct / ReproMan)
 - `2026-dhmc-ieeg.html` § Data Archives — one slide each for DANDI,
   EMBER, OpenNeuro, NEMAR; plus § consent ("plan the deposit in the
   consent form") and the five Neurosift streaming examples.
+- `2026-linkml-dandi-schema.html` — dandi-schema's role across DANDI (mermaid
+  flow) and its Pydantic → LinkML migration.
 - *Asset*: `pics/dandi-slide-{modalities,services,standards,schema}.svg`,
   `pics/DANDI-{ecosystem,FAIR,users-*}.svg`,
   `pics/dandiarchive-webshots.png`, `pics/dandisets-healthstatus.png`.
@@ -1064,6 +1089,7 @@ ReproNim-containers / con/duct / ReproMan)
 ### Schema-driven UIs / "the Model materializes the View"
 - `2026-usrse-con-talk.html` § Standardize → "Metadata: schemas as first-class citizens" (LinkML / pydantic / JSON Schema / SHACL bullets) and § MVC mini-section's Views slide (vjsf → DANDI meditor; shacl-vue → forms + research-group websites).
 - `_backdrawer_/202x-mvc-stack.html` *(stub)* § Models → "Metadata: many languages, one idea" and § Views → "Schema-driven UIs: the View that the Model generates".
+- `2026-linkml-dandi-schema.html` — the DANDI Meditor as a vjsf form generated from JSON Schema, and what moving that JSON Schema's source from Pydantic to LinkML takes (dandi-schema#403); ORINOCO/shacl-vue one-slider.
 - *External reference*: M. Hanke et al., **LinkML metadata-driven workflow** —
   on ReproTube: <https://datasets.datalad.org/repronim/ReproTube/DataLad/web/#/video/oF98hdaph1k?tab=local&wide=1&t=644&q=model&filter=1>
   (YouTube id `oF98hdaph1k`, timestamp 644s); cite when borrowing or expanding the schema-driven-UI argument.
