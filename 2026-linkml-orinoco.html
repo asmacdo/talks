@@ -94,13 +94,12 @@
 <section>
   <h3>Why LinkML?</h3>
   <ul class="tight">
-    <li><strong>Progressive semantics.</strong> Start with records a lab can edit. Add links to <a href="https://concepts.datalad.org/usage-considerations/">shared identifiers and vocabularies</a> as they become useful.</li>
+    <li><strong>Progressive semantics.</strong> Start with records a lab can edit. Add links to shared identifiers and vocabularies as they become useful.</li>
     <li><strong>A single source of truth.</strong> Define the model once and use the same curated records for different outputs.</li>
     <li><strong>Context for agents.</strong> An agent can read the collection for a one-off task or <a href="https://github.com/ORINOCO-Lite/con-site-specific/pull/19">propose changes</a> for the group to review.</li>
   </ul>
-  <p class="sources"><a href="https://concepts.datalad.org/usage-considerations/">DataLad Concepts usage considerations</a></p>
   <aside class="notes">
-    <p>1:30–2:20. Chris Mungall used the phrase “stealth semantics” at this symposium. It reminded me of Michael Hanke’s motivation for DataLad Concepts. A lab can work with simple files and gradually take advantage of shared identifiers, vocabularies and knowledge graphs. The same collection can serve multiple applications. For a one-off task, an agent can read the links among projects, people and outputs. An agent can also propose a correction, and the lab can review the YAML change and its sources in a pull request.</p>
+    <p>1:30–2:20. Chris Mungall used the phrase “stealth semantics” at this symposium. A lab can work with simple files and gradually take advantage of shared identifiers, vocabularies and knowledge graphs. The same collection can serve multiple applications. For a one-off task, an agent can read the links among projects, people and outputs. An agent can also propose a correction, and the lab can review the YAML change and its sources in a pull request.</p>
   </aside>
 </section>
 
@@ -109,7 +108,7 @@
   <ul class="tight">
     <li>A schema for research metadata · <a href="https://concepts.datalad.org/">DataLad Concepts</a></li>
     <li>Tools for entering, enriching and curating records</li>
-    <li>CON’s experience building a <a href="https://github.com/ORINOCO-Lite/orinoco-lite-dev/blob/main/docs/project-design.md">GitHub workflow</a> and using the records for <a href="https://centerforopenneuroscience.org/">our website</a></li>
+    <li>CON’s experience building a <a href="https://github.com/ORINOCO-Lite/orinoco-lite-dev/blob/main/docs/project-design.md">GitHub-based deployment variation</a> and using the records for <a href="https://centerforopenneuroscience.org/">our website</a></li>
   </ul>
   <aside class="notes">
     <p>2:20–2:35. I’ll start with the structure of a record, then follow what happens when someone makes an edit. That gives us a way to compare the two deployments before looking at the website.</p>
@@ -127,19 +126,20 @@ associated_with:
   - marcrel:led
   schema_type: dlthings:Association</code></pre>
     <ul class="tight">
-      <li><code>pid</code> identifies the project or person.</li>
-      <li><code>schema_type</code> identifies the LinkML class that defines the record’s fields and constraints.</li>
-      <li>The association links to a person and gives their role <em>on this project</em>.</li>
+      <li><strong>Share records.</strong> Several projects can link to the same person by ID.</li>
+      <li><strong>Describe the link.</strong> Each project can give that person a different role.</li>
+      <li><strong>Reuse the links.</strong> A script can follow them, and they can be represented as RDF.</li>
     </ul>
   </div>
   <p class="sources"><a href="https://github.com/ORINOCO-Lite/con-site-specific/blob/main/metadata/records/XYZProject/datalad.yaml">DataLad project record (excerpt)</a> · <a href="https://concepts.datalad.org/s/things/v2/about/">Things schema</a> · <a href="https://concepts.datalad.org/usage-considerations/#a-proposal-of-a-metadata-system-of-focused-interoperable-components">DataLad Concepts architecture diagram</a></p>
   <aside class="notes">
-    <p>2:35–3:40. The Things schema makes the progressive approach concrete. Each record has an identifier. This project points to Michael’s person record by ID, and the association carries his role on this project. To list the contributors, an ordinary program can loop over the associations, follow the IDs and read the roles. The records stay shallow, while the same identifiers and qualified relationships support an RDF representation. A specialized schema can add constraints for a particular application.</p>
+    <p>2:35–3:40. The Things schema keeps records shallow. Here the DataLad project points to Michael Hanke’s person record using its identifier. The association says he is a lead on DataLad. A different project can point to the same person and name a different role. To list the contributors, a program can loop over the associations, follow the IDs and read the roles. The same links can be represented in RDF. The schema type identifies the LinkML class that defines the fields and constraints for each record.</p>
   </aside>
 </section>
 
 <section>
-  <h3>ORINOCO</h3>
+  <h3 style="margin-bottom:0.2em">ORINOCO</h3>
+  <p class="lede">Organized Research Information: Ontology-mapping, Curation, Orchestration</p>
   <div class="split deployment">
     <figure class="figure stack-diagram">
       <a href="2026-usrse/orinoco-lite_poster.html">
@@ -148,19 +148,19 @@ associated_with:
       <figcaption>Artwork by Stephan Heunis · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption>
     </figure>
     <ul class="tight">
-      <li><a href="https://concepts.datalad.org/#shacl-based-form-generation-and-metadata-editing">SHACL Vue</a> builds editing forms from SHACL shapes.</li>
-      <li>People and software submit records for curation. <a href="https://pypi.org/project/dump-things-service/">Dump Things</a> provides an HTTP API for validating, storing and retrieving records.</li>
-      <li>The curated collection feeds the <a href="https://www.psychoinformatics.de/">group website</a> and can support reporting.</li>
+      <li>Enter or import research metadata</li>
+      <li>Curate records in a shared collection</li>
+      <li>Use the records for websites and reports</li>
     </ul>
   </div>
-  <p class="sources"><a href="https://www.psychoinformatics.de/projects/orinoco/">ORINOCO deployment</a> · <a href="https://www.trr379.de/news/2025-dfg-survey/">TRR 379 survey</a></p>
+  <p class="sources"><a href="https://www.psychoinformatics.de/projects/orinoco/">ORINOCO project</a> · <a href="https://github.com/psychoinformatics-de/shacl-vue">SHACL Vue</a> · <a href="https://pypi.org/project/dump-things-service/">Dump Things</a> · <a href="https://www.trr379.de/news/2025-dfg-survey/">TRR 379 survey</a></p>
   <aside class="notes">
-    <p>3:40–4:40. Follow the picture from editing to the collection to the website. LinkML is the model. SHACL shapes guide the browser form. Dump Things gives the deployment a service to submit and retrieve records. The group’s website can query that collection. The TRR 379 survey is another example of drawing on the same kind of infrastructure for reporting.</p>
+    <p>3:40–4:40. ORINOCO is the Psychoinformatics group’s self-hosted system for collecting, curating and reusing research metadata. Start at the left of the diagram. LinkML supplies the data model. SHACL Vue is the browser editor. It reads SHACL shapes and turns them into forms for the records. People can edit through that form and software can submit records through the Dump Things API. That service validates, stores and retrieves records. The group website queries the curated collection. TRR 379 uses the same kind of infrastructure for its personnel survey.</p>
   </aside>
 </section>
 
 <section>
-  <h3>ORINOCO-Lite at CON</h3>
+  <h3>ORINOCO-Lite</h3>
   <div class="split deployment">
     <figure class="figure stack-diagram">
       <a href="2026-usrse/orinoco-lite_poster.html">
@@ -169,14 +169,14 @@ associated_with:
       <figcaption>Adapted from Stephan Heunis’s artwork · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption>
     </figure>
     <ul class="tight">
-      <li>CON keeps the model and editor. Accepted records live as YAML in a <a href="https://github.com/ORINOCO-Lite/con-site-specific">GitHub repository</a>.</li>
-      <li>A form submission or an agent-assisted edit can enter review as a pull request.</li>
-      <li>CI checks the proposed records and site build. Maintainers review the changes, and <a href="https://github.com/con/dev-centerforopenneuroscience.org/actions">GitHub Actions</a> builds the Lite site from accepted records.</li>
+      <li>Same schema and browser editor</li>
+      <li>YAML records in Git</li>
+      <li>Pull requests for review</li>
     </ul>
   </div>
   <p class="sources"><a href="https://github.com/con/dev-centerforopenneuroscience.org/pull/24">Editor-generated proposal</a> · <a href="https://github.com/ORINOCO-Lite/con-site-specific/pull/19">Agent-assisted proposal</a> · <a href="https://github.com/ORINOCO-Lite">ORINOCO-Lite</a></p>
   <aside class="notes">
-    <p>4:40–6:05. The storage and review steps change. A shared GitHub App handles signed-in operations for the editor. In the form example, the new objectives and project links land as YAML in a metadata PR. The companion site PR lets the workflow check the combined records. A lab can also work directly in Git. Yarik’s agent-assisted additions are an example of that route. The source-adapter work explores a more structured path for repeatable imports. An adapter maps an external source to proposed changes, and people decide what to accept in GitHub.</p>
+    <p>4:40–6:05. ORINOCO-Lite is a GitHub-based deployment variation. It keeps the LinkML model and browser editor, and puts the accepted YAML records in Git. A GitHub App handles submissions from the editor. In the editor example, the new objectives and project links become a metadata pull request. A companion site pull request lets CI validate the combined records and check the build. Maintainers review the change, and GitHub Actions builds the site from accepted records. A lab can also work directly in Git, as in Yarik’s agent-assisted additions. For repeatable imports, a source adapter maps an external source to proposed changes that people can review.</p>
   </aside>
 </section>
 
@@ -187,18 +187,18 @@ associated_with:
       <a href="https://dev.centerforopenneuroscience.org/projects/datalad/">
         <img data-src="pics/2026-linkml-orinoco/con-datalad-20261202.png" alt="Excerpts of Part of, People and Outputs on the DataLad project page">
       </a>
-      <figcaption>DataLad project page · selected sections</figcaption>
+      <figcaption>DataLad project page · Lite development site</figcaption>
     </figure>
     <figure class="figure">
-      <a href="https://dev.centerforopenneuroscience.org/explore/">
-        <img data-src="pics/2026-linkml-orinoco/con-explore-20261202.png" alt="CON graph explorer showing relationships in the research metadata collection">
+      <a href="https://centerforopenneuroscience.org/explore/">
+        <img data-src="pics/2026-linkml-orinoco/con-main-explore-20261202.png" alt="CON graph explorer showing relationships in the research metadata collection">
       </a>
-      <figcaption>CON graph explorer</figcaption>
+      <figcaption>Explore · main CON website</figcaption>
     </figure>
   </div>
-  <p class="sources">ORINOCO-Lite development site · December 2, 2026</p>
+  <p class="sources">Captured December 2, 2026</p>
   <aside class="notes">
-    <p>6:05–7:10. On this page, DataLad is associated with CON and ReproNim. You can follow links to a project lead, software or a paper. Hugo renders those relationships from the records for the Lite development site. The people directory and the graph explorer draw on the same collection. We refine the records as we use them, and we’d like to explore linking records maintained across ReproNim where groups identify the same people or projects.</p>
+    <p>6:05–7:10. On the left is a page from the Lite development site. Hugo renders the links to CON and ReproNim, the project leads, and research outputs from the records. On the right is Explore on our main website, which also uses the CON records. It lets you browse the links and can show the Psychoinformatics collection alongside ours. We’d like to explore linking records across ReproNim where groups identify the same people or projects.</p>
   </aside>
 </section>
 
