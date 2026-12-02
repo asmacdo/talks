@@ -30,6 +30,16 @@ Cross-references in the per-topic lookup point at the shelved path
 (`_backdrawer_/<TALK-ID>.html`). Posters are listed in their own
 *Posters* section after the talks.
 
+### `2026-linkml-orinoco.html` — *ORINOCO and ORINOCO-Lite*
+- **Venue / date**: Virtual LinkML Symposium 2026, December 3, Session 4 (LinkML
+  × AI / agentic and curation workflows).
+- **Content**: DataLad Concepts project records, service-based ORINOCO,
+  GitHub-based curation in ORINOCO-Lite, and lessons from using the records for
+  the CON website.
+  Reuses deployment diagrams and screenshots from the
+  [US-RSE poster](2026-usrse/orinoco-lite_poster.html).
+- **Format**: Reveal.js with ten horizontal slides and timed speaker notes.
+
 ### `2026-reproAI-MIT-STAMPED.html` — *STAMPED principles and their role in the age of AI-driven scientific software development*
 - **Venue / date**: [*Neuroimaging, Reproducibility and LLMs: Early promises
   and future question*](https://www.eventbrite.com/e/neuroimaging-reproducibility-and-llms-early-promises-and-future-question-tickets-1999618019324)
