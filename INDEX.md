@@ -40,6 +40,43 @@ Cross-references in the per-topic lookup point at the shelved path
   [US-RSE poster](2026-usrse/orinoco-lite_poster.html).
 - **Format**: Reveal.js with twelve horizontal slides and timed speaker notes.
 
+### `2026-linkml-dandi-schema.html` — *From Pydantic to LinkML without changing the schema: migrating the DANDI archive metadata models*
+- **Venue / date**: [Virtual LinkML Symposium 2026](https://linkml.io/linkml/get-involved/symposium-2026-schedule.html#session-5-tools-generators-workflows-ii),
+  Session 5 (Tools, generators & workflows II), 2026-12-03, 18:30 UTC; 10-minute slot.
+  Outline: [con/cierge#54](https://github.com/con/cierge/issues/54).
+- **Spine**: lead-in with four theses, each linked to its section (DANDI; one model, many
+  consumers; LinkML; your feedback) → DANDI with current stats → dandi-schema's "function in
+  life", one slide per function, after a "one source of truth" slide → tied-together pain
+  points → why LinkML → ground rule → "into fruits" at the Feb 2024 LinkML workshop →
+  pydantic2linkml → regenerable conversion pipeline + upstream LinkML contributions →
+  "Pydantic gets simpler" → three gotchas → status/next → take home → acknowledgements.
+  Vertical sub-slides are backup.  Slides carry ids (`#/<id>` links below) and cross-link
+  each other.
+- **Reusable highlights**:
+  - `#/dandi` (+ vertical) screenshots of stats.dandiarchive.org and usage.dandiarchive.org
+    (2026-12-02: 686 public + 221 embargoed Dandisets, 3.2 PB, 17 PB transferred).
+  - `#/functions` "function in life" opener on `pics/survive5+-whatisyour1.png`, then
+    `#/describes` (models.py excerpt), `#/single-source`, `#/harmonizes` (mermaid:
+    NWB/BIDS/HED/OME-Zarr → dandi-cli → records), `#/serializes`, `#/validates`,
+    `#/meditor` and `#/presents` screenshots, `#/links` (JSON-LD).
+  - `#/single-source` and `#/take-home`: "duplication is evil" meme
+    (`pics/borrowed/jake-clark-duplication-is-evil-1.jpeg`) for one source of truth / one fix.
+  - `#/flow` mermaid "The model flows through the whole system", every box a link.
+  - `#/tied` "Tied together — at times too much": Python-only validators, one "current"
+    version, `migrate()` up/down, dandi-cli downgrading on upload.
+  - `#/fruits` fruits photo (`pics/202402xx-linkml-fruits.jpg`) as a light transition.
+  - `#/setup` mermaid of the `tools/linkml_conversion` pipeline, with LinkML in the loop;
+    `#/upstream` table of Isaac To's and John Lee's linkml issues and PRs.
+  - `#/issue-tree` dandi-schema#382 sub-issue tree (hidden, `data-visibility="hidden"`);
+    `#/gotcha1`–`#/gotcha3`: LinkML monotonicity (`slot_usage`), pydantic-core semantics
+    without LinkML equivalents, generator asymmetries (`rules` and `all_of` not enforced by
+    gen-pydantic, JSON Schema draft 2019-09 vs 2020-12, `designates_type`).
+- **Assets**: `pics/2026-linkml-dandi-schema-qrcode.png`; `pics/borrowed/dandiarchive-webshot-20261202.png`,
+  `dandi-stats-20261202.png`,
+  `dandi-usage-20261202.png`, `dandiarchive-dlp-000003-20261202.png`,
+  `dandiarchive-meditor-000003-20261202.png`, `dandi-schema-jsonschema-0.8.0-20261202.png`,
+  `jake-clark-duplication-is-evil-1.jpeg`; `pics/202402xx-linkml-fruits.jpg`.
+
 ### `2026-reproAI-MIT-STAMPED.html` — *STAMPED principles and their role in the age of AI-driven scientific software development*
 - **Venue / date**: [*Neuroimaging, Reproducibility and LLMs: Early promises
   and future question*](https://www.eventbrite.com/e/neuroimaging-reproducibility-and-llms-early-promises-and-future-question-tickets-1999618019324)
@@ -824,6 +861,9 @@ ReproNim-containers / con/duct / ReproMan)
 - `2026-dhmc-ieeg.html` § Data Archives — one slide each for DANDI,
   EMBER, OpenNeuro, NEMAR; plus § consent ("plan the deposit in the
   consent form") and the five Neurosift streaming examples.
+- `2026-linkml-dandi-schema.html` — current DANDI stats/usage screenshots (2026-12),
+  dandi-schema's "function in life" one slide per function, the mermaid flow, and its
+  Pydantic → LinkML migration.
 - *Asset*: `pics/dandi-slide-{modalities,services,standards,schema}.svg`,
   `pics/DANDI-{ecosystem,FAIR,users-*}.svg`,
   `pics/dandiarchive-webshots.png`, `pics/dandisets-healthstatus.png`.
@@ -1074,6 +1114,7 @@ ReproNim-containers / con/duct / ReproMan)
 ### Schema-driven UIs / "the Model materializes the View"
 - `2026-usrse-con-talk.html` § Standardize → "Metadata: schemas as first-class citizens" (LinkML / pydantic / JSON Schema / SHACL bullets) and § MVC mini-section's Views slide (vjsf → DANDI meditor; shacl-vue → forms + research-group websites).
 - `_backdrawer_/202x-mvc-stack.html` *(stub)* § Models → "Metadata: many languages, one idea" and § Views → "Schema-driven UIs: the View that the Model generates".
+- `2026-linkml-dandi-schema.html` — the DANDI Meditor as a vjsf form generated from JSON Schema, and what moving that JSON Schema's source from Pydantic to LinkML takes (dandi-schema#403), with a Meditor screenshot.
 - *External reference*: M. Hanke et al., **LinkML metadata-driven workflow** —
   on ReproTube: <https://datasets.datalad.org/repronim/ReproTube/DataLad/web/#/video/oF98hdaph1k?tab=local&wide=1&t=644&q=model&filter=1>
   (YouTube id `oF98hdaph1k`, timestamp 644s); cite when borrowing or expanding the schema-driven-UI argument.

@@ -195,6 +195,8 @@ path = [
     # public domain (below the threshold of originality) and trademarked.
     "pics/borrowed/meta-mark.svg",
     "pics/borrowed/nih.png",
+    # NWB hexagon mark, cropped from pics/con-projects/nwb_logo.png.
+    "pics/borrowed/nwb-logo-square.png",
     "pics/borrowed/nsf1.jpg",
     "pics/borrowed/nsf_2020.png",
     "pics/borrowed/openneuro_logo.png",
@@ -207,6 +209,8 @@ path = [
     # them, the DANDI one joins this marker. Only the CON marks stay under the
     # catch-all, being our own.
     "pics/BIDS_Logo.png",
+    # the BIDS brain mark, cropped from BIDS_Logo.png.
+    "pics/bids-logo-square.png",
     "pics/bids-logo-wide.png",
     "pics/mastodon-icon.svg",
     "pics/neuroconv-logo.png",
