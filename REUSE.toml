@@ -769,3 +769,10 @@ path = [
 precedence = "aggregate"
 SPDX-FileCopyrightText = ["Yaroslav O. Halchenko", "Michael Hanke", "James V. Haxby", "Stephen José Hanson", "Christoph S. Herrmann", "Emanuele Olivetti", "Stefan Pollmann", "J. Swaroop Guntupalli", "Andrew C. Connolly", "Jason Gors", "M. Ida Gobbini", "Aigars Mahinovs"]
 SPDX-License-Identifier = "LicenseRef-ThirdPartyMixed"
+
+# December 2, 2026 captures of Psychoinformatics and CON web pages.
+[[annotations]]
+path = "pics/2026-linkml-orinoco/*.png"
+precedence = "aggregate"
+SPDX-FileCopyrightText = "NOASSERTION"
+SPDX-License-Identifier = "LicenseRef-ThirdPartyMixed"
