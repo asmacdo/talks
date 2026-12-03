@@ -498,7 +498,7 @@ pydantic2linkml -M dandischema/models_merge.yaml -O dandischema/models_overlay.y
 		<li>what it cannot express, it leaves as <strong><code>notes:</code></strong> right in <code>models.yaml</code> &mdash; an inventory of the gaps</li>
 		<li><code>-M</code>/<code>-O</code>: what is not (yet) in Pydantic &mdash; prefixes, <code>designates_type</code>, range overrides</li>
 		<li><code>sanitize-yaml</code>: drop notes we triaged as acceptable</li>
-		<li><code>gen-pydantic</code> with custom Jinja templates</li>
+		<li><code>gen-pydantic</code> + one <a href="https://github.com/dandi/dandi-schema/blob/linkml-conversion/tools/linkml_conversion_tools/pydantic_templates/enum.py.jinja">Jinja override</a>: enum names without <code>COLON</code> munging</li>
 	  </ul>
 	</div>
 	<div style="flex:1;">
@@ -540,7 +540,7 @@ flowchart LR
     P2L["pydantic2linkml&lt;br/&gt;+ sanitize-yaml"]
     Y["models.yaml&lt;br/&gt;LinkML + notes"]
     LK["LinkML&lt;br/&gt;generators"]
-    GP["gen-pydantic&lt;br/&gt;+ templates"]
+    GP["gen-pydantic&lt;br/&gt;+ enum template"]
     GJ["gen-json-schema"]
     CMP(["analyze:&lt;br/&gt;tests, schema diff,&lt;br/&gt;all Dandisets"])
     M --> P2L
