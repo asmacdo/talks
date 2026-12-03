@@ -1,0 +1,234 @@
+{
+  "metadata": {
+    "resource_type": {
+      "id": "presentation"
+    },
+    "title": "From Pydantic to LinkML without changing the schema: migrating the DANDI archive metadata models",
+    "publication_date": "2026-12-03",
+    "publisher": "Zenodo",
+    "creators": [
+      {
+        "person_or_org": {
+          "type": "personal",
+          "family_name": "Halchenko",
+          "given_name": "Yaroslav O.",
+          "identifiers": [
+            {
+              "scheme": "orcid",
+              "identifier": "0000-0003-3456-2493"
+            }
+          ]
+        },
+        "affiliations": [
+          {
+            "name": "Center for Open Neuroscience, Dartmouth College"
+          }
+        ]
+      }
+    ],
+    "contributors": [
+      {
+        "person_or_org": {
+          "type": "personal",
+          "family_name": "To",
+          "given_name": "Isaac",
+          "identifiers": [
+            {
+              "scheme": "orcid",
+              "identifier": "0000-0002-4740-0824"
+            }
+          ]
+        },
+        "affiliations": [
+          {
+            "name": "Center for Open Neuroscience, Dartmouth College"
+          }
+        ],
+        "role": {
+          "id": "projectmember"
+        }
+      },
+      {
+        "person_or_org": {
+          "type": "personal",
+          "family_name": "Lee",
+          "given_name": "John",
+          "identifiers": [
+            {
+              "scheme": "orcid",
+              "identifier": "0000-0001-5884-4247"
+            }
+          ]
+        },
+        "affiliations": [
+          {
+            "name": "Center for Open Neuroscience, Dartmouth College"
+          }
+        ],
+        "role": {
+          "id": "projectmember"
+        }
+      }
+    ],
+    "description": "<p>View the <strong><a href=\"https://datasets.datalad.org/centerforopenneuroscience/talks/2026-linkml-dandi-schema.html\">live slides</a></strong> in your browser. Every issue, PR, count and slide is a link.</p>\n<p>A talk at the <a href=\"https://linkml.io/linkml/get-involved/symposium-2026.html\">Virtual LinkML Symposium 2026</a> (<a href=\"https://linkml.io/linkml/get-involved/symposium-2026-schedule.html\">Session 5: Tools, generators &amp; workflows II</a>, 2026-12-03, 18:30 UTC). The PDF is for reading. For the interactive version offline, extract the ZIP and open <code>2026-linkml-dandi-schema.html</code> in a browser.</p>\n<h3>Abstract</h3>\n<p><a href=\"https://dandiarchive.org/\">DANDI</a> is the <a href=\"https://braininitiative.nih.gov/\">NIH BRAIN Initiative</a> archive for neurophysiology data: over 1,200 datasets (over 2.5 PB) in <a href=\"https://nwb.org/\">NWB</a>, <a href=\"https://ngff.openmicroscopy.org/\">Zarr</a>, <a href=\"https://bids.neuroimaging.io/\">BIDS</a>, etc. Its metadata schema, <a href=\"https://github.com/dandi/dandi-schema\">dandi-schema</a>, describes datasets and their assets, and has been maintained as <a href=\"https://docs.pydantic.dev/\">Pydantic</a> models with custom Python validators. <a href=\"https://json-schema.org/\">JSON Schema</a> and a <a href=\"https://json-ld.org/\">JSON-LD</a> context are generated from those models. These validate submissions in the Python/command-line client (<a href=\"https://github.com/dandi/dandi-cli\">dandi-cli</a>) and the <a href=\"https://github.com/dandi/dandi-archive\">archive backend</a>, and drive the web metadata editor and dataset landing pages. Constraints written as Python code never reach JSON Schema, and every component is pinned to one schema version, so we maintain upgrade and downgrade migrations.</p>\n<p>We present our <a href=\"https://github.com/dandi/dandi-schema/issues/382\">ongoing move</a> to <a href=\"https://linkml.io/\">LinkML</a> as the source of truth. We reduce Pydantic-specific constructs, convert the models automatically with our <a href=\"https://github.com/dandi/pydantic2linkml\">pydantic2linkml</a> tool plus hand-written overlays, regenerate Pydantic and JSON Schema from LinkML (<a href=\"https://github.com/dandi/dandi-schema/pull/387\">conversion tooling</a>). The aim is a change of representation only, leaving the schema itself \"effectively\" untouched for the moment of transition. We will share the workflow and some gotchas we hit in our way.</p>\n<h3>Acknowledgements</h3>\n<p>For the work of <a href=\"https://centerforopenneuroscience.org/whoweare#isaac_to_\">Isaac To</a>, who started and led the LinkML migration (pydantic2linkml, the conversion pipeline, the <a href=\"https://github.com/dandi/dandi-schema/blob/linkml-conversion/docs/designs/migration_to_linkml_playbook/OVERVIEW.md\">playbook</a>); <a href=\"https://centerforopenneuroscience.org/whoweare#john_lee_\">John Lee</a>, for <a href=\"https://github.com/ORINOCO-Lite\">ORINOCO-Lite</a> and its LinkML fixes, and for continuing the migration (see also his talk at the same symposium, <a href=\"https://doi.org/10.5281/zenodo.24787903\">ORINOCO and ORINOCO-Lite</a>); <a href=\"https://centerforopenneuroscience.org/whoweare#satrajit_ghosh_\">Satrajit Ghosh</a>, the father of dandi-schema; <a href=\"https://github.com/djarecka\">Dorota Jarecka</a>; <a href=\"https://github.com/DailyDreaming\">Lon Blauvelt</a>, for the original Pydantic→LinkML converter; the <a href=\"https://www.dandiarchive.org/team\">DANDI team</a>; and the LinkML community.</p>\n<h3>Funding</h3>\n<p><a href=\"https://braininitiative.nih.gov/\">NIH BRAIN Initiative</a>: <a href=\"https://dandiarchive.org/\">DANDI</a> (<a href=\"https://reporter.nih.gov/project-details/11325089\">R24MH117295</a>) and <a href=\"https://emberarchive.org/\">EMBER</a>, built on the DANDI archive (<a href=\"https://reporter.nih.gov/project-details/11365212\">R24DA064430</a>).</p>\n<p>Slides source: <a href=\"https://github.com/con/talks/blob/master/2026-linkml-dandi-schema.html\">con/talks</a>.</p>\n",
+    "rights": [
+      {
+        "id": "cc-by-sa-4.0"
+      }
+    ],
+    "languages": [
+      {
+        "id": "eng"
+      }
+    ],
+    "subjects": [
+      {
+        "subject": "LinkML"
+      },
+      {
+        "subject": "Pydantic"
+      },
+      {
+        "subject": "JSON Schema"
+      },
+      {
+        "subject": "JSON-LD"
+      },
+      {
+        "subject": "metadata schema"
+      },
+      {
+        "subject": "DANDI"
+      },
+      {
+        "subject": "neurophysiology"
+      },
+      {
+        "subject": "data archive"
+      },
+      {
+        "subject": "NWB"
+      },
+      {
+        "subject": "BIDS"
+      }
+    ],
+    "version": "2026-12-03",
+    "related_identifiers": [
+      {
+        "identifier": "https://datasets.datalad.org/centerforopenneuroscience/talks/2026-linkml-dandi-schema.html",
+        "scheme": "url",
+        "relation_type": {
+          "id": "isvariantformof"
+        },
+        "resource_type": {
+          "id": "presentation"
+        }
+      },
+      {
+        "identifier": "https://github.com/con/talks/blob/master/2026-linkml-dandi-schema.html",
+        "scheme": "url",
+        "relation_type": {
+          "id": "isderivedfrom"
+        },
+        "resource_type": {
+          "id": "presentation"
+        }
+      },
+      {
+        "identifier": "https://linkml.io/linkml/get-involved/symposium-2026-abstracts.html#from-pydantic-to-linkml-without-changing-the-schema-migrating-the-dandi-archive-metadata-models",
+        "scheme": "url",
+        "relation_type": {
+          "id": "isdescribedby"
+        },
+        "resource_type": {
+          "id": "other"
+        }
+      },
+      {
+        "identifier": "https://github.com/dandi/dandi-schema",
+        "scheme": "url",
+        "relation_type": {
+          "id": "references"
+        },
+        "resource_type": {
+          "id": "software"
+        }
+      },
+      {
+        "identifier": "https://github.com/dandi/pydantic2linkml",
+        "scheme": "url",
+        "relation_type": {
+          "id": "references"
+        },
+        "resource_type": {
+          "id": "software"
+        }
+      },
+      {
+        "identifier": "10.5281/zenodo.24787903",
+        "scheme": "doi",
+        "relation_type": {
+          "id": "references"
+        },
+        "resource_type": {
+          "id": "presentation"
+        }
+      }
+    ],
+    "funding": [
+      {
+        "funder": {
+          "id": "01cwqze88"
+        },
+        "award": {
+          "number": "R24MH117295",
+          "title": {
+            "en": "DANDI: Distributed Archives for Neurophysiology Data Integration"
+          },
+          "identifiers": [
+            {
+              "scheme": "url",
+              "identifier": "https://reporter.nih.gov/project-details/11325089"
+            }
+          ]
+        }
+      },
+      {
+        "funder": {
+          "id": "01cwqze88"
+        },
+        "award": {
+          "number": "R24DA064430",
+          "title": {
+            "en": "Ecosystem for Multi-modal Brain-behavior Experimentation and Research (EMBER)"
+          },
+          "identifiers": [
+            {
+              "scheme": "url",
+              "identifier": "https://reporter.nih.gov/project-details/11365212"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "custom_fields": {
+    "meeting:meeting": {
+      "title": "Virtual LinkML Symposium 2026",
+      "acronym": "LinkML 2026",
+      "dates": "2-3 December 2026",
+      "place": "Online",
+      "url": "https://linkml.io/linkml/get-involved/symposium-2026.html",
+      "session": "Session 5: Tools, generators & workflows II"
+    }
+  },
+  "files": [
+    "2026-linkml-dandi-schema.pdf",
+    "2026-linkml-dandi-schema-offline.zip"
+  ],
+  "community": "linkml",
+  "communities": [
+    "con"
+  ]
+}
