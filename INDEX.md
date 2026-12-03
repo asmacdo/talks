@@ -38,7 +38,7 @@ Cross-references in the per-topic lookup point at the shelved path
   feedback) → DANDI with current stats → dandi-schema's "function in life", one slide per
   function → tied-together pain points → why LinkML → ground rule → "into fruits" at the
   Feb 2024 LinkML workshop → pydantic2linkml → regenerable conversion pipeline + upstream
-  LinkML contributions → loop & issue tree → three gotchas → status/next → acknowledgements.
+  LinkML contributions → "Pydantic gets simpler" & issue tree → three gotchas → status/next → acknowledgements.
   Vertical sub-slides are backup.
 - **Reusable highlights**:
   - `#/2/1`, `#/2/2` screenshots of stats.dandiarchive.org and usage.dandiarchive.org
