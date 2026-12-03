@@ -21,3 +21,6 @@ talk-proposal-draft.pdf
 # Local-only companion notes (schedules, private material from others)
 *.local.md
 *.local/
+
+# Local secrets, e.g. ZENODO_TOKEN for tools/zenodo_upload.py
+.env

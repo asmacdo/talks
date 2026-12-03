@@ -44,6 +44,7 @@ Cross-references in the per-topic lookup point at the shelved path
 - **Venue / date**: [Virtual LinkML Symposium 2026](https://linkml.io/linkml/get-involved/symposium-2026-schedule.html#session-5-tools-generators-workflows-ii),
   Session 5 (Tools, generators & workflows II), 2026-12-03, 18:30 UTC; 10-minute slot.
   Outline: [con/cierge#54](https://github.com/con/cierge/issues/54).
+  Archived (PDF + offline bundle): [doi:10.5281/zenodo.24789455](https://doi.org/10.5281/zenodo.24789455).
 - **Spine**: lead-in with four theses, each linked to its section (DANDI; one model, many
   consumers; LinkML; your feedback) → DANDI with current stats → dandi-schema's "function in
   life", one slide per function, after a "one source of truth" slide → tied-together pain
