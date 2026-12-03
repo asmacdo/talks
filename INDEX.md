@@ -34,31 +34,38 @@ Cross-references in the per-topic lookup point at the shelved path
 - **Venue / date**: [Virtual LinkML Symposium 2026](https://linkml.io/linkml/get-involved/symposium-2026-schedule.html#session-5-tools-generators-workflows-ii),
   Session 5 (Tools, generators & workflows II), 2026-12-03, 18:30 UTC; 10-minute slot.
   Outline: [con/cierge#54](https://github.com/con/cierge/issues/54).
-- **Spine**: lead-in with four theses (DANDI; one model, many consumers; LinkML; your
-  feedback) → DANDI with current stats → dandi-schema's "function in life", one slide per
-  function → tied-together pain points → why LinkML → ground rule → "into fruits" at the
-  Feb 2024 LinkML workshop → pydantic2linkml → regenerable conversion pipeline + upstream
-  LinkML contributions → "Pydantic gets simpler" & issue tree → three gotchas → status/next → acknowledgements.
-  Vertical sub-slides are backup.
+- **Spine**: lead-in with four theses, each linked to its section (DANDI; one model, many
+  consumers; LinkML; your feedback) → DANDI with current stats → dandi-schema's "function in
+  life", one slide per function, after a "one source of truth" slide → tied-together pain
+  points → why LinkML → ground rule → "into fruits" at the Feb 2024 LinkML workshop →
+  pydantic2linkml → regenerable conversion pipeline + upstream LinkML contributions →
+  "Pydantic gets simpler" → three gotchas → status/next → take home → acknowledgements.
+  Vertical sub-slides are backup.  Slides carry ids (`#/<id>` links below) and cross-link
+  each other.
 - **Reusable highlights**:
-  - `#/2/1`, `#/2/2` screenshots of stats.dandiarchive.org and usage.dandiarchive.org
+  - `#/dandi` (+ vertical) screenshots of stats.dandiarchive.org and usage.dandiarchive.org
     (2026-12-02: 686 public + 221 embargoed Dandisets, 3.2 PB, 17 PB transferred).
-  - `#/3` "function in life" opener on `pics/survive5+-whatisyour1.png`, then `#/4`–`#/10/0`:
-    Describes (models.py excerpt), Harmonizes (mermaid: NWB/BIDS/HED/OME-Zarr → dandi-cli →
-    records), Serializes (JSON Schema), Validates, Meditor and landing-page screenshots, JSON-LD.
-  - `#/10/1` mermaid "The model flows through the whole system", every box a link.
-  - `#/11` "Tied together — at times too much": Python-only validators, one "current"
+  - `#/functions` "function in life" opener on `pics/survive5+-whatisyour1.png`, then
+    `#/describes` (models.py excerpt), `#/single-source`, `#/harmonizes` (mermaid:
+    NWB/BIDS/HED/OME-Zarr → dandi-cli → records), `#/serializes`, `#/validates`,
+    `#/meditor` and `#/presents` screenshots, `#/links` (JSON-LD).
+  - `#/single-source` and `#/take-home`: "duplication is evil" meme
+    (`pics/borrowed/jake-clark-duplication-is-evil-1.jpeg`) for one source of truth / one fix.
+  - `#/flow` mermaid "The model flows through the whole system", every box a link.
+  - `#/tied` "Tied together — at times too much": Python-only validators, one "current"
     version, `migrate()` up/down, dandi-cli downgrading on upload.
-  - `#/13` fruits photo (`pics/202402xx-linkml-fruits.jpg`) as a light transition.
-  - `#/15/0` mermaid of the `tools/linkml_conversion` pipeline, with LinkML in the loop;
+  - `#/fruits` fruits photo (`pics/202402xx-linkml-fruits.jpg`) as a light transition.
+  - `#/setup` mermaid of the `tools/linkml_conversion` pipeline, with LinkML in the loop;
     `#/upstream` table of Isaac To's and John Lee's linkml issues and PRs.
-  - `#/16/1` dandi-schema#382 sub-issue tree; `#/17/*` gotchas: LinkML monotonicity
-    (`slot_usage`), pydantic-core semantics without LinkML equivalents, generator asymmetries
-    (`rules` not in gen-pydantic, JSON Schema draft 2019-09 vs 2020-12, `designates_type`).
+  - `#/issue-tree` dandi-schema#382 sub-issue tree (hidden, `data-visibility="hidden"`);
+    `#/gotcha1`–`#/gotcha3`: LinkML monotonicity (`slot_usage`), pydantic-core semantics
+    without LinkML equivalents, generator asymmetries (`rules` and `all_of` not enforced by
+    gen-pydantic, JSON Schema draft 2019-09 vs 2020-12, `designates_type`).
 - **Assets**: `pics/2026-linkml-dandi-schema-qrcode.png`; `pics/borrowed/dandiarchive-webshot-20261202.png`,
   `dandi-stats-20261202.png`,
   `dandi-usage-20261202.png`, `dandiarchive-dlp-000003-20261202.png`,
-  `dandiarchive-meditor-000003-20261202.png`, `dandi-schema-jsonschema-0.8.0-20261202.png`.
+  `dandiarchive-meditor-000003-20261202.png`, `dandi-schema-jsonschema-0.8.0-20261202.png`,
+  `jake-clark-duplication-is-evil-1.jpeg`; `pics/202402xx-linkml-fruits.jpg`.
 
 ### `2026-reproAI-MIT-STAMPED.html` — *STAMPED principles and their role in the age of AI-driven scientific software development*
 - **Venue / date**: [*Neuroimaging, Reproducibility and LLMs: Early promises

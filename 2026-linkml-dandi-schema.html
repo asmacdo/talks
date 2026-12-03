@@ -112,14 +112,18 @@
 <!-- ===================================================================== -->
 
 <section>
-  <section data-background-gradient="radial-gradient(white, #f7dfd3)">
+  <section id="lead-in" data-background-gradient="radial-gradient(white, #f7dfd3)">
 	<h2>In the next 10 minutes</h2>
-	<ol style="font-size:0.95em;">
-	  <li><strong>DANDI</strong>: an archive you can use</li>
-	  <li><strong>One Pydantic model</strong> &mdash; many consumers, tangled</li>
-	  <li><strong>LinkML</strong>: one declarative source, generated everything</li>
-	  <li><strong>Your feedback</strong>: prior art? can LinkML say what we need?</li>
+	<div style="display:flex;align-items:center;gap:0.5em;">
+	<ol style="font-size:0.95em;flex:1;">
+	  <li><a href="#/dandi"><strong>DANDI</strong></a>: an archive you can use</li>
+	  <li><a href="#/functions"><strong>One Pydantic model</strong></a> &mdash; many consumers, <a href="#/tied">tangled</a></li>
+	  <li><a href="#/why-linkml"><strong>LinkML</strong></a>: one declarative source, generated everything</li>
+	  <li><a href="#/gotcha1"><strong>Your feedback</strong></a>: prior art? can LinkML say what we need?</li>
+	  <li class="fragment" data-fragment-index="1"><a href="#/take-home"><strong>Duplication is evil!</strong></a></li>
 	</ol>
+	<a class="fragment" data-fragment-index="1" href="#/single-source"><img data-src="pics/borrowed/jake-clark-duplication-is-evil-1.jpeg" style="height:620px;margin:0;"/></a>
+	</div>
 	<aside class="notes">
 	  Let people know of the archive; describe the complexity we face and how
 	  we managed it; why we think LinkML will help; and ask for feedback on
@@ -134,7 +138,7 @@
 <!-- ===================================================================== -->
 
 <section>
-  <section>
+  <section id="dandi">
 	<h3>DANDI &mdash; BRAIN Initiative archive for neurophysiology</h3>
 	<a href="https://dandiarchive.org/"><img data-src="pics/borrowed/dandiarchive-webshot-20261202.png" style="width:1000px;margin:0;"/></a>
 	<ul class="tight" style="font-size:0.75em;">
@@ -174,17 +178,17 @@
 <!-- ===================================================================== -->
 
 <section>
-  <section data-background="pics/survive5+-whatisyour1.png" data-background-opacity="0.9" data-background-size="50%" data-background-position="top 10px left 10px">
+  <section id="functions" data-background="pics/survive5+-whatisyour1.png" data-background-opacity="0.9" data-background-size="50%" data-background-position="top 10px left 10px">
 	<div style="margin-left:52%;text-align:left;">
 	<h3>dandi-schema</h3>
 	<ol class="tight" style="font-size:0.75em;">
-	  <li><strong>Describes</strong> Dandisets and Assets</li>
-	  <li><strong>Harmonizes</strong> across standards</li>
-	  <li><strong>Serializes</strong> to JSON Schema + JSON-LD</li>
-	  <li><strong>Validates</strong></li>
-	  <li><strong>Drives</strong> the metadata editor</li>
-	  <li><strong>Presents</strong> landing pages</li>
-	  <li><strong>Links</strong> data: JSON-LD, DOIs</li>
+	  <li><a href="#/describes"><strong>Describes</strong></a> Dandisets and Assets</li>
+	  <li><a href="#/harmonizes"><strong>Harmonizes</strong></a> across standards</li>
+	  <li><a href="#/serializes"><strong>Serializes</strong></a> to JSON Schema + JSON-LD</li>
+	  <li><a href="#/validates"><strong>Validates</strong></a></li>
+	  <li><a href="#/meditor"><strong>Drives</strong></a> the metadata editor</li>
+	  <li><a href="#/presents"><strong>Presents</strong></a> landing pages</li>
+	  <li><a href="#/links"><strong>Links</strong></a> data: JSON-LD, DOIs</li>
 	</ol>
 	</div>
 	<aside class="notes">
@@ -195,7 +199,7 @@
 </section>
 
 <section>
-  <section>
+  <section id="describes">
 	<h3>Describes: Pydantic models in <a href="https://github.com/dandi/dandi-schema/blob/0.14.0/dandischema/models.py"><code>models.py</code></a></h3>
 	<pre style="width:95%;font-size:0.5em;"><code class="python" data-trim>
 # https://github.com/dandi/dandi-schema/blob/0.14.0/dandischema/models.py#L1702-L1720
@@ -229,8 +233,27 @@ class Dandiset(CommonModel):
   </section>
 </section>
 
+<section id="single-source">
+  <h3>One source of truth</h3>
+  <div style="display:flex;align-items:center;gap:1em;">
+	<img data-src="pics/borrowed/jake-clark-duplication-is-evil-1.jpeg" style="height:800px;margin:0;"/>
+	<ul class="tight" style="font-size:0.8em;text-align:left;">
+	  <li><a href="#/describes"><code>models.py</code></a> is the <em>only</em> place the schema is written</li>
+	  <li>everything else is <a href="#/flow">generated or driven from it</a>:
+		<a href="#/serializes">JSON Schema, JSON-LD context</a>, <a href="#/validates">validation</a>,
+		<a href="#/meditor">the editor</a>, <a href="#/presents">landing pages</a></li>
+	  <li>&hellip; across <a href="#/harmonizes">NWB, BIDS, OME-Zarr, ...</a></li>
+	</ul>
+  </div>
+  <aside class="notes">
+	Duplication is evil: one definition, many consumers.  Keep this in mind
+	for the LinkML part: the goal is to move the single source, not to add a
+	second one.
+  </aside>
+</section>
+
 <section>
-  <section>
+  <section id="harmonizes">
 	<h3>Harmonizes: one record across standards</h3>
 	<div class="mermaid"><pre>
 %%{init: {'theme': 'base', 'flowchart': {'htmlLabels': false}, 'themeVariables': {'fontSize': '22px', 'primaryColor': '#fdf6e3', 'lineColor': '#555'}}}%%
@@ -269,7 +292,7 @@ flowchart LR
 </section>
 
 <section>
-  <section>
+  <section id="serializes">
 	<h3>Serializes: <a href="https://github.com/dandi/schema/tree/master/releases">JSON Schema + JSON-LD context</a> per release</h3>
 	<div style="display:flex;gap:0.5em;align-items:flex-start;">
 	  <div style="flex:1.3;">
@@ -289,7 +312,7 @@ flowchart LR
 </section>
 
 <section>
-  <section>
+  <section id="validates">
 	<h3>Validates: <a href="https://github.com/dandi/dandi-schema/blob/0.14.0/dandischema/metadata.py#L241"><code>validate()</code></a> &mdash; on upload and before publish</h3>
 	<ul class="tight" style="font-size:0.72em;">
 	  <li><a href="https://github.com/dandi/dandi-cli/blob/0.84.0/dandi/upload.py">dandi-cli</a> validates asset records before uploading</li>
@@ -301,7 +324,7 @@ flowchart LR
 </section>
 
 <section>
-  <section>
+  <section id="meditor">
 	<h3>Drives the <a href="https://github.com/dandi/dandi-archive/tree/v1.2.6/web/src/components/Meditor">Meditor</a>: a form generated from the JSON Schema</h3>
 	<a href="https://dandiarchive.org/dandiset/000003"><img data-src="pics/borrowed/dandiarchive-meditor-000003-20261202.png" style="width:1150px;margin:0;"/></a>
 	<ul class="tight" style="font-size:0.7em;">
@@ -312,14 +335,14 @@ flowchart LR
 </section>
 
 <section>
-  <section>
+  <section id="presents">
 	<h3>Presents: <a href="https://github.com/dandi/dandi-archive/tree/v1.2.6/web/src/components/DLP">Dandiset landing pages</a></h3>
 	<a href="https://dandiarchive.org/dandiset/000003"><img data-src="pics/borrowed/dandiarchive-dlp-000003-20261202.png" style="width:1150px;margin:0;"/></a>
   </section>
 </section>
 
 <section>
-  <section>
+  <section id="links">
 	<h3>Links: <a href="https://dandiarchive.s3.us-east-2.amazonaws.com/dandisets/000003/0.261122.2143/dandiset.jsonld">JSON-LD</a> for each version, and DataCite DOIs</h3>
 	<pre style="width:95%;font-size:0.5em;"><code class="json" data-trim>
 {
@@ -344,7 +367,7 @@ flowchart LR
 	</ul>
   </section>
 
-  <section>
+  <section id="flow">
 	<h3>The model &ldquo;flows&rdquo; through the whole system</h3>
 	<div class="mermaid"><pre>
 %%{init: {'theme': 'base', 'flowchart': {'htmlLabels': false}, 'themeVariables': {'fontSize': '22px', 'primaryColor': '#fdf6e3', 'lineColor': '#555'}}}%%
@@ -394,7 +417,7 @@ flowchart TB
 </section>
 
 <section>
-  <section>
+  <section id="tied">
 	<h3>Tied together &mdash; at times too much</h3>
 	<ul class="tight" style="font-size:0.72em;">
 	  <li><strong>Python-only constraints</strong>: custom <code>field_validator</code>/<code>model_validator</code>s never reach JSON Schema
@@ -416,12 +439,12 @@ flowchart TB
         return values
 	</code></pre>
 	<ul class="tight" style="font-size:0.72em;">
-	  <li class="fragment"><strong>Two validators disagreed</strong> (e.g. Pydantic took datetimes without a timezone, JSON Schema did not; <a href="https://github.com/dandi/dandi-schema/issues/284">dandi-schema#284</a>)
+	  <li><strong>Two validators disagreed</strong> (e.g. Pydantic took datetimes without a timezone, JSON Schema did not; <a href="https://github.com/dandi/dandi-schema/issues/284">dandi-schema#284</a>)
 		&rarr; <a href="https://github.com/dandi/dandi-schema/blob/0.14.0/dandischema/metadata.py#L241"><code>validate()</code></a> can check both, to be conservative</li>
-	  <li class="fragment"><strong>One &ldquo;current&rdquo; version</strong>: records are validated only against the schema version the code was built with
+	  <li><strong>One &ldquo;current&rdquo; version</strong>: records are validated only against the schema version the code was built with
 		&rarr; <a href="https://github.com/dandi/dandi-schema/blob/0.14.0/dandischema/metadata.py#L303"><code>migrate()</code></a> them up,
 		or down by stripping newer fields where possible</li>
-	  <li class="fragment">dandi-cli does not pin a dandi-schema release, so it
+	  <li>dandi-cli does not pin a dandi-schema release, so it
 		<a href="https://github.com/dandi/dandi-cli/blob/0.84.0/dandi/dandiapi.py#L751">checks the server's version</a> and
 		<a href="https://github.com/dandi/dandi-cli/blob/0.84.0/dandi/dandiapi.py#L857">downgrades metadata on upload</a>
 		(<a href="https://github.com/dandi/dandi-schema/issues/343">dandi-schema#343</a>)</li>
@@ -439,7 +462,7 @@ flowchart TB
 <!-- ===================================================================== -->
 
 <section>
-  <section data-background-gradient="radial-gradient(white, #f7dfd3)">
+  <section id="why-linkml" data-background-gradient="radial-gradient(white, #f7dfd3)">
 	<h2>Migration to LinkML: why bother?</h2>
 	<ul class="tight" style="font-size:0.8em;">
 	  <li><strong>One declarative source of truth</strong>, language-neutral &mdash; Pydantic, JSON Schema,
@@ -453,33 +476,38 @@ flowchart TB
 	</ul>
   </section>
 
-  <section>
+  <section id="ground-rule">
 	<h3>Ground rule: change the representation, not the schema</h3>
-	<p style="font-size:0.75em;">Done when <strong>all three</strong> hold
-	  (<a href="https://github.com/dandi/dandi-schema/blob/linkml-conversion/docs/designs/migration_to_linkml_playbook/OVERVIEW.md#success-criteria">playbook</a>):</p>
-	<ol style="font-size:0.75em;">
-	  <li><strong>Behavioral parity</strong>: what today's Pydantic models accept/reject, LinkML-derived validators accept/reject the same way</li>
-	  <li><strong>Generated Pydantic is a drop-in</strong> for dandischema, dandi-cli, dandi-archive</li>
-	  <li><strong>Generated JSON Schema</strong> validates instances <em>and</em> still drives the web UI (Meditor)</li>
-	</ol>
-	<p class="fragment" style="font-size:0.75em;">
-	  Evidence beyond unit tests: validate the metadata of <strong>all archived Dandisets</strong> with both
-	  (<a href="https://github.com/dandi/dandisets-linkml-status/blob/main/reports/linkml_translation/dandi/summary.md">dashboard</a>,
-	  Claude skill <code>dandi-linkml-validation-report</code>)
-	</p>
-	<p class="fragment" style="font-size:0.75em;">
-	  Only <em>then</em> flip: <code>models.yaml</code> becomes the source, <code>models.py</code> is generated.
-	</p>
+	<div style="display:flex;align-items:center;gap:0.8em;">
+	<div style="flex:1;text-align:left;">
+		<p style="font-size:0.75em;">Done when <strong>all three</strong> hold
+		  (<a href="https://github.com/dandi/dandi-schema/blob/linkml-conversion/docs/designs/migration_to_linkml_playbook/OVERVIEW.md#success-criteria">playbook</a>):</p>
+		<ol style="font-size:0.75em;">
+		  <li><strong>Behavioral parity</strong>: what today's Pydantic models accept/reject, LinkML-derived validators accept/reject the same way</li>
+		  <li><strong>Generated Pydantic is a drop-in</strong> for dandischema, dandi-cli, dandi-archive</li>
+		  <li><strong>Generated JSON Schema</strong> validates instances <em>and</em> still drives the web UI (Meditor)</li>
+		</ol>
+		<p style="font-size:0.75em;">
+		  Evidence beyond unit tests: validate the metadata of <strong>all archived Dandisets</strong> with both
+		  (<a href="https://github.com/dandi/dandisets-linkml-status/blob/main/reports/linkml_translation/dandi/summary.md">dashboard</a>,
+		  Claude skill <code>dandi-linkml-validation-report</code>)
+		</p>
+		<p style="font-size:0.75em;">
+		  Only <em>then</em> flip: <code>models.yaml</code> becomes the source, <code>models.py</code> is generated.
+		</p>
+	</div>
+	<a href="#/single-source"><img data-src="pics/borrowed/jake-clark-duplication-is-evil-1.jpeg" style="height:600px;margin:0;"/></a>
+	</div>
   </section>
 </section>
 
-<section data-background="pics/202402xx-linkml-fruits.jpg" data-background-size="cover" data-background-opacity="0.85">
+<section id="fruits" data-background="pics/202402xx-linkml-fruits.jpg" data-background-size="cover" data-background-opacity="0.85">
   <h3 style="background:rgba(255,255,255,0.8);padding:0.3em;margin-top:6em;">While others were creating new cool tools,<br/>I was into fruits</h3>
   <p style="background:rgba(255,255,255,0.8);padding:0.2em;font-size:0.6em;">LinkML workshop, Berkeley, February 2024</p>
 </section>
 
 <section>
-  <section>
+  <section id="p2l">
 	<h3>pydantic2linkml: started at that workshop</h3>
 	<ul class="tight" style="font-size:0.72em;">
 	  <li>Initiated by <a href="https://github.com/DailyDreaming">Lon Blauvelt</a> (UCSC) at the LinkML workshop, Berkeley, February 2024:
@@ -524,7 +552,7 @@ classes:
 </section>
 
 <section>
-  <section>
+  <section id="setup">
 	<div class="faces" data-people="isaac-to john-lee yaroslav-halchenko">
 	  <a class="face" href="https://centerforopenneuroscience.org/whoweare#isaac_to_" target="_blank" title="Isaac To — Software Developer"><img data-src="pics/con-whoweare/isaac-to.jpg" alt="Isaac To"/></a>
 	  <a class="face" href="https://centerforopenneuroscience.org/whoweare#john_lee_" target="_blank" title="John Lee — Research Software Engineer"><img data-src="pics/con-whoweare/john-lee.jpg" alt="John Lee"/></a>
@@ -609,7 +637,7 @@ flowchart LR
 </section>
 
 <section>
-  <section>
+  <section id="simpler">
 	<h3>Pydantic gets <em>simpler</em> along the way &mdash; the eventual flip becomes boring</h3>
 	<aside class="notes">
 	  The loop: identify, make Pydantic LinkML-friendlier first, circle back.
@@ -629,7 +657,7 @@ flowchart LR
 	</aside>
   </section>
 
-  <section>
+  <section id="issue-tree" data-visibility="hidden">
 	<h3>Tracked in <a href="https://github.com/dandi/dandi-schema/issues/382">dandi-schema#382</a> &rarr;
 	  <a href="https://github.com/dandi/dandi-schema/issues?q=is%3Aissue%20parent-issue%3Adandi%2Fdandi-schema%23382">sub-issues</a></h3>
 	<div class="issuetree">
@@ -666,7 +694,7 @@ flowchart LR
 <!-- ===================================================================== -->
 
 <section>
-  <section>
+  <section id="gotcha1">
 	<h3>Gotcha #1: LinkML is <a href="https://linkml.io/linkml/schemas/slots.html#slot-usage">monotonic</a>, Pydantic subclasses are not</h3>
 	<ul class="tight" style="font-size:0.7em;">
 	  <li>A Pydantic subclass may <em>redefine</em> an inherited field: different type, pattern, <code>required</code>, ...</li>
@@ -692,7 +720,7 @@ flowchart LR
 	</aside>
   </section>
 
-  <section>
+  <section id="gotcha2">
 	<h3>Gotcha #2: Pydantic/pydantic-core semantics with no LinkML equivalent</h3>
 	<table class="gotchas">
 	  <tr><th>Pydantic</th><th>LinkML</th><th>Resolution</th></tr>
@@ -713,18 +741,18 @@ flowchart LR
 		<td>patch-queue branch <code>remove-discriminated-unions</code></td></tr>
 	  <tr><td><code>@field_validator</code> / <code>@model_validator</code>
 		(<code>ensure_contact_person_has_email</code>, <code>digest_check</code>, ...)</td><td><code>rules</code>, partially</td>
-		<td>open (<a href="https://github.com/dandi/dandi-schema/issues/391">dandi-schema#391</a>) &mdash; next slide</td></tr>
+		<td>open (<a href="https://github.com/dandi/dandi-schema/issues/391">dandi-schema#391</a>) &mdash; <a href="#/gotcha3">next slide</a></td></tr>
 	</table>
   </section>
 
-  <section>
+  <section id="gotcha3">
 	<h3>Gotcha #3: the generators do not agree with each other</h3>
 	<ul class="tight" style="font-size:0.7em;">
 	  <li>LinkML <strong><code>rules</code></strong> (e.g. &ldquo;if <code>datePublished</code> then <code>doi</code> required&rdquo;):
 		<code>gen-json-schema</code> emits <code>if</code>/<code>then</code> and <strong>rejects</strong>;
 		<code>gen-pydantic</code> keeps them as inert <code>linkml_meta</code> and <strong>accepts</strong>
 		&rarr; custom template, upstream fix, or hand-written validators</li>
-	  <li>Same for <code>all_of</code> slot expressions: the <code>max_length</code> pattern (above) is an
+	  <li>Same for <code>all_of</code> slot expressions: the <code>max_length</code> pattern (<a href="#/gotcha2">Gotcha #2</a>) is an
 		<code>allOf</code> in JSON Schema, but only <code>linkml_meta</code> in <code>gen-pydantic</code> output;
 		and its Python-only regex syntax (<code>{,150}</code>, <code>\Z</code>) does not compile in the Meditor's Ajv (<code>/u</code> regexps)</li>
 	  <li>Checks reaching into nested objects or dict keys
@@ -740,28 +768,45 @@ flowchart LR
 </section>
 
 <section>
-  <section>
+  <section id="where">
 	<h3>Where we are, and next</h3>
 	<ul class="tight" style="font-size:0.75em;">
-	  <li>&#10004; Automated, regenerable Pydantic &rarr; LinkML &rarr; {Pydantic, JSON Schema} pipeline</li>
-	  <li>&#10004; Most conversion-note classes resolved, mostly by cleaning the Pydantic models first</li>
+	  <li>&#10004; Automated, <a href="#/setup">regenerable</a> Pydantic &rarr; LinkML &rarr; {Pydantic, JSON Schema} pipeline</li>
+	  <li>&#10004; Most <a href="https://github.com/dandi/dandi-schema/issues/382">conversion-note classes</a> resolved, mostly by <a href="#/simpler">cleaning the Pydantic models first</a></li>
 	  <li>&#9711; Meditor rendering the LinkML-derived JSON Schema (<a href="https://github.com/dandi/dandi-schema/issues/403">dandi-schema#403</a>, open)</li>
 	  <li>&#9711; Archive backend round-tripping through the generated Pydantic without losing metadata (<a href="https://github.com/dandi/dandi-schema/issues/404">dandi-schema#404</a>)</li>
 	  <li>&#9711; Custom validators &rarr; <code>rules</code> that both generators honor (<a href="https://github.com/dandi/dandi-schema/issues/391">dandi-schema#391</a>)</li>
-	  <li>&#9711; <strong>The flip</strong>: <code>models.yaml</code> is the source of truth</li>
-	  <li class="fragment">&rarr; then the payoff: <strong>version-aware validation</strong>, downgrade paths, and
+	  <li>&#9711; <a href="#/ground-rule"><strong>The flip</strong></a>: <code>models.yaml</code> is the <a href="#/single-source">single source of truth</a></li>
+	  <li>&rarr; then the payoff: <strong>version-aware validation</strong>, downgrade paths, and
 		&ldquo;unfinished&rdquo; drafts without cheating Pydantic (<a href="https://github.com/dandi/dandi-schema/issues/205">dandi-schema#205</a>)</li>
 	</ul>
-	<p class="fragment" style="font-size:0.7em;"><strong>Take home:</strong> treat the migration as a <em>regenerable</em> conversion;
-	  let the converter's <code>notes</code> drive the issue tracker; make the source model LinkML-friendly first; pin the LinkML behavior you rely on with tests.</p>
-  </section>
+ </section>
+</section>
+
+<section id="take-home">
+  <h3>Take home: duplication is evil</h3>
+  <div style="display:flex;align-items:center;gap:1em;">
+	<img data-src="pics/borrowed/jake-clark-duplication-is-evil-1.jpeg" style="height:760px;margin:0;"/>
+	<ul class="tight" style="font-size:0.72em;text-align:left;">
+	  <li><strong>One model</strong>: <a href="#/single-source">one source of truth</a> today, a different one after
+		<a href="#/ground-rule">the flip</a> &mdash; never two at once; everything else <a href="#/flow">generated</a></li>
+	  <li><strong>One fix</strong>, where it belongs: <a href="#/simpler">Pydantic first</a>, else
+		<a href="#/p2l">pydantic2linkml</a> or the merge file, else <a href="#/upstream">upstream LinkML</a>
+		&mdash; not patched downstream in each consumer</li>
+	  <li><strong>One conversion</strong>, <a href="#/setup">regenerable</a>: the converter's <code>notes</code> drive the
+		<a href="https://github.com/dandi/dandi-schema/issues/382">issue tracker</a></li>
+	  <li><strong>One contract</strong>: pin the LinkML behavior you rely on with
+		<a href="https://github.com/dandi/dandi-schema/tree/linkml-conversion/tests/linkml_behavior">tests</a>,
+		so the <a href="#/gotcha1">gotchas</a> stay visible</li>
+	</ul>
+  </div>
 </section>
 
 <!-- ===================================================================== -->
 <!-- Closing                                                               -->
 <!-- ===================================================================== -->
 
-<section>
+<section id="ack">
   <h3>Acknowledgements</h3>
   <div class="faces" style="position:static;justify-content:center;--face-size:110px;gap:20px;margin:0.3em 0;" data-people="isaac-to john-lee satrajit-ghosh yaroslav-halchenko">
     <a class="face" href="https://centerforopenneuroscience.org/whoweare#isaac_to_" target="_blank" title="Isaac To — Software Developer"><img data-src="pics/con-whoweare/isaac-to.jpg" alt="Isaac To"/></a>
@@ -770,15 +815,19 @@ flowchart LR
     <a class="face" href="https://centerforopenneuroscience.org/whoweare#yaroslav_o_halchenko_" target="_blank" title="Yaroslav O. Halchenko — Founding Director"><img data-src="pics/con-whoweare/yaroslav-halchenko.jpg" alt="Yaroslav O. Halchenko"/></a>
   </div>
   <ul class="tight" style="font-size:0.7em;">
-	<li><strong><a href="https://centerforopenneuroscience.org/whoweare#isaac_to_">Isaac To</a></strong> &mdash; pydantic2linkml, the conversion pipeline, the playbook;
-	  <strong><a href="https://centerforopenneuroscience.org/whoweare#john_lee_">John Lee</a></strong> &mdash; LinkML migration, ORINOCO-Lite</li>
-	<li><strong><a href="https://centerforopenneuroscience.org/whoweare#satrajit_ghosh_">Satrajit Ghosh</a></strong> &mdash; the father of dandi-schema; <strong><a href="https://github.com/djarecka">Dorota Jarecka</a></strong> (MIT) &mdash; LinkML at BICAN, DANDI</li>
-	<li><a href="https://github.com/DailyDreaming">Lon Blauvelt</a> &mdash; the original <a href="https://github.com/DailyDreaming/linkml-aind-model">Pydantic&rarr;LinkML converter</a></li>
+	<li><strong><a href="https://centerforopenneuroscience.org/whoweare#isaac_to_">Isaac To</a></strong> &mdash; started and led the <a href="https://github.com/dandi/dandi-schema/issues/382">LinkML migration</a>:
+	  <a href="#/p2l">pydantic2linkml</a>, <a href="#/setup">the conversion pipeline</a>, <a href="https://github.com/dandi/dandi-schema/blob/linkml-conversion/docs/designs/migration_to_linkml_playbook/OVERVIEW.md">the playbook</a></li>
+	<li><strong><a href="https://centerforopenneuroscience.org/whoweare#john_lee_">John Lee</a></strong> &mdash; <a href="https://github.com/ORINOCO-Lite">ORINOCO-Lite</a>
+	  and <a href="#/upstream">its LinkML fixes</a>; taking on the continuation of the migration</li>
+	<li><strong><a href="https://centerforopenneuroscience.org/whoweare#satrajit_ghosh_">Satrajit Ghosh</a></strong> &mdash; the father of <a href="https://github.com/dandi/dandi-schema">dandi-schema</a>; <strong><a href="https://github.com/djarecka">Dorota Jarecka</a></strong> (MIT) &mdash; LinkML at <a href="https://www.portal.brain-bican.org/">BICAN</a>, <a href="https://dandiarchive.org/">DANDI</a></li>
+	<li><a href="https://github.com/DailyDreaming">Lon Blauvelt</a> &mdash; the original <a href="https://github.com/DailyDreaming/linkml-aind-model">Pydantic&rarr;LinkML converter</a>, at the <a href="#/fruits">LinkML workshop</a></li>
 	<li>The <a href="https://www.dandiarchive.org/team">DANDI team</a> (MIT, Dartmouth, Kitware, CatalystNeuro, ...) and the
 	  <a href="https://github.com/dandi/dandi-schema/graphs/contributors">dandi-schema contributors</a></li>
 	<li>The <a href="https://linkml.io/">LinkML</a> community, and <a href="https://centerforopenneuroscience.org/whoweare#michael_hanke_">Michael Hanke</a>'s
-	  <a href="https://www.psychoinformatics.de/">Psychoinformatics</a> group (concepts, ORINOCO)</li>
-	<li>Funding: NIH BRAIN Initiative (DANDI)</li>
+	  <a href="https://www.psychoinformatics.de/">Psychoinformatics</a> group (<a href="https://concepts.datalad.org/">concepts</a>, <a href="https://hub.psychoinformatics.de/orinoco/">ORINOCO</a>)</li>
+	<li>Funding: <a href="https://braininitiative.nih.gov/">NIH BRAIN Initiative</a> (<a href="https://dandiarchive.org/">DANDI</a>:
+	  <a href="https://reporter.nih.gov/project-details/11325089">R24MH117295</a>;
+	  <a href="https://emberarchive.org/">EMBER</a>, built on the DANDI archive: <a href="https://reporter.nih.gov/project-details/11365212">R24DA064430</a>)</li>
   </ul>
   <aside class="notes">
 	AI assistance (Claude Code) was used in the conversion tooling and the
@@ -786,7 +835,7 @@ flowchart LR
   </aside>
 </section>
 
-<section data-transition="zoom">
+<section id="thanks" data-transition="zoom">
   <h1>Thank you!</h1>
   <h3>Questions?</h3>
   <ul class="tight" style="font-size:0.7em;">
