@@ -38,7 +38,7 @@ Cross-references in the per-topic lookup point at the shelved path
   the CON website.
   Reuses deployment diagrams and screenshots from the
   [US-RSE poster](2026-usrse/orinoco-lite_poster.html).
-- **Format**: Reveal.js with ten horizontal slides and timed speaker notes.
+- **Format**: Reveal.js with twelve horizontal slides and timed speaker notes.
 
 ### `2026-reproAI-MIT-STAMPED.html` — *STAMPED principles and their role in the age of AI-driven scientific software development*
 - **Venue / date**: [*Neuroimaging, Reproducibility and LLMs: Early promises
