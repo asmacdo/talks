@@ -81,11 +81,26 @@ def whoweare_links(persons):
     return links
 
 
+def same_person(name, pid, persons):
+    """Whether an authorList spelling ("Yaroslav Halchenko", "Y. O. Halchenko",
+    "Yaroslav. O Halchenko") names that person: same family name and initial."""
+    d = persons.get(pid) or {}
+    family, given = d.get("family_name"), d.get("given_name")
+    words = name.replace(".", " ").split()
+    return bool(family and given and words) and words[-1] == family \
+        and words[0][0] == given[0]
+
+
 def authors_of(d, persons):
+    attributed = [a["object"] for a in d.get("attributed_to") or []]
     listed = one(d, "bibo:authorList")
-    if listed:
-        return listed.split("; ")
-    return [person_name(a["object"], persons) for a in d.get("attributed_to") or []]
+    if not listed:
+        return [person_name(pid, persons) for pid in attributed]
+    # The list keeps the order and the non-members; a member is named as on
+    # their own record, so presenters match and whoweare links resolve.
+    return [next((person_name(pid, persons) for pid in attributed
+                  if same_person(name, pid, persons)), name)
+            for name in listed.split("; ")]
 
 
 def presenters_of(d, persons):
@@ -96,6 +111,17 @@ def presenters_of(d, persons):
 def doi_of(d):
     return next((i["notation"] for i in d.get("identifiers") or []
                  if i.get("schema_type") == "dlthings:DOI"), None)
+
+
+def date_of(d):
+    """When it was presented: the dated Generation (a record may also list
+    undated ones, naming the projects that produced it), else the month a
+    recording-only record carries as dcterms:issued."""
+    for g in d.get("generated_by") or []:
+        if g.get("at_time"):
+            return str(g["at_time"])
+    issued = one(d, "dcterms:issued")
+    return str(issued) if issued else None
 
 
 def is_wip(path):
@@ -122,12 +148,16 @@ def load_entries():
         path = url[len(BASE):] if url else ""
         if is_wip(path):
             continue
+        date = date_of(d)
+        if date is None:
+            print(f"WARNING: {f.name} has no date; not listed", file=sys.stderr)
+            continue
         pdf = one(d, "dcat:downloadURL")
         presenters = presenters_of(d, persons)
         doi = doi_of(d)
         slides = one(d, "dcterms:source")
         entries.append({
-            "date": str(d["generated_by"][0]["at_time"]),
+            "date": date,
             "kind": kind,
             "title": d["title"],
             "path": path,
