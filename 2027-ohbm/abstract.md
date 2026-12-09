@@ -7,31 +7,31 @@ Framing: a software demonstration ("the software itself may be the result"), wit
 
 ## Title
 
-Reproducible OpenNeuro Derivatives as Self-Contained Research Objects With BABS, mechababs, DataLad and con-duct
+mechababs: Running BIDS Apps Across OpenNeuro as Self-Contained, Reproducible BIDS Studies
 
 ## Authors
 
-TBD: Austin Macdonald, Yaroslav O. Halchenko, and the OpenNeuro derivatives group (to be invited).
-Presenting author TBD.
+TBD: Austin Macdonald, Yaroslav O. Halchenko, the OpenNeuro derivatives group, and the BABS developers (to be invited).
+Presenting author Austin Macdonald
 
 ## Introduction
 
-OpenNeuro hosts over a thousand public BIDS datasets,^4 but few carry processed derivatives, and those that exist were made with differing tools, versions and options.
-A researcher reusing them often cannot tell how they were produced, or recompute them.
-We set out to produce derivatives for the whole archive as research objects that meet the STAMPED principles:^5 Self-contained, Tracked, Actionable, Modular, Portable, Ephemeral and Distributable.
+OpenNeuro hosts over a thousand public BIDS datasets,^1 and several groups already produce derivatives for them, each with its own tools, options and way of recording provenance.
+A researcher combining derivatives across producers has to reconcile those differences dataset by dataset.
+With those producers, we set out to agree on shared options and produce derivatives for the whole archive as research objects that meet the STAMPED principles:^2 Self-contained, Tracked, Actionable, Modular, Portable, Ephemeral and Distributable.
 We describe the open-source stack we built, and its first derivatives.
 
 ## Methods
 
-**Layout: the BIDS study.** Each OpenNeuro dataset is wrapped in a BIDS study (`DatasetType: "study"`, BIDS 1.10.1): the raw dataset sits under `sourcedata/`, and each derivative is a DataLad^2 dataset under `derivatives/`, created in its final home and never moved.
+**Layout: the BIDS study.** Each OpenNeuro dataset is wrapped in a BIDS study (`DatasetType: "study"`, BIDS 1.10.1): the raw dataset sits under `sourcedata/`, and each derivative is a DataLad^3 dataset under `derivatives/`, created in its final home and never moved.
 The studies are members of one superstudy, OpenNeuroStudies.
 
-**Decisions.** Options for each app (version, output spaces, processing level) are agreed in an open forum of OpenNeuro derivative producers and recorded with their rationale in a public opinions repository.
+**Decisions.** Options for each app are agreed in an open forum of OpenNeuro derivative producers and recorded with their rationale in a public opinions repository.
 
-**Execution.** BABS^1 runs one containerized BIDS App over one dataset on an HPC cluster: each job clones its inputs into throwaway scratch, runs the container, and records the run with `datalad run` inside the derivative.
+**Execution.** BABS^4 runs one containerized BIDS App over one dataset on an HPC cluster, as one parallel job per subject or session, following the FAIRly big pattern:^5 each job clones its inputs into throwaway scratch, runs the container, and records the run with `datalad run` inside the derivative.
 mechababs, which we developed on top of BABS, runs a campaign: app configurations × a cluster configuration × many studies.
 The campaign, including a lock file that pins mechababs and BABS together, is committed inside the study.
-A level-triggered reconciler advances each dataset × app pair by one step per pass (initialize, submit, merge), re-reading job state each time, so an interrupted campaign resumes where it stands; a failure stops that one pair for a human decision and leaves the rest running.
+A level-triggered reconciler advances each dataset × app pair by one step per pass (initialize, submit, merge) from freshly read job state, so an interrupted campaign resumes where it stands; a failure stops that one pair for a human decision and leaves the rest running.
 
 **Records.** con-duct wraps every job, recording its command, exit status, and memory and CPU use over time.
 
@@ -42,7 +42,7 @@ Each derivative carries the `datalad run` record of every job, the container, th
 Against STAMPED: the study is Self-contained (raw data, derivatives and campaign in one tree); content and history are Tracked by git and git-annex; run records make it Actionable; one derivative per app and dataset keeps it Modular; jobs run in Ephemeral scratch clones; and annexed content is Distributable from any storage that holds it.
 Portability is partial: container bind mounts for licenses and templates remain site-specific.
 
-As evidence, on the Unity cluster we ran fMRIPrep 25.2.5^3 at `--level full` on one subject from each of 27 OpenNeuro datasets, and FreeSurfer 8.2.0 on one subject or session from each of 31.
+As evidence, on the Unity cluster we ran fMRIPrep 25.2.5 at `--level full` on one subject from each of 27 OpenNeuro datasets, and FreeSurfer 8.2.0 on one subject or session from each of 31.
 25 of 27 and 27 of 31 were merged.
 The jobs' own records give FreeSurfer 8 a median of about 1.5 h on 2 CPUs, peak memory up to 48 GB, and about 1.9 GB of output per job.
 Each failure was traced to a cause and reported upstream.
@@ -65,18 +65,22 @@ Caption: One FreeSurfer 8 output file traced back through its job's run record t
 
 ## References
 
-1. Zhao C, et al. BABS: BIDS App Bootstrap. Imaging Neurosci. 2024. doi:10.1162/imag_a_00074 [verify]
-2. Halchenko YO, et al. DataLad: distributed system for joint management of code, data, and their relationship. J Open Source Softw. 2021;6(63):3262. doi:10.21105/joss.03262
-3. Esteban O, et al. fMRIPrep: a robust preprocessing pipeline for functional MRI. Nat Methods. 2019;16:111-116. doi:10.1038/s41592-018-0235-4
-4. Markiewicz CJ, et al. The OpenNeuro resource for sharing of neuroscience data. eLife. 2021;10:e71774. doi:10.7554/eLife.71774
-5. Macdonald A, Baker CC, To I, Lee JA, Halchenko YO. STAMPED principles for reproducible research objects. [venue/preprint and year to fill in]
+Numbered in order of first citation, as AMA requires.
+
+1. Markiewicz CJ, et al. The OpenNeuro resource for sharing of neuroscience data. eLife. 2021;10:e71774. doi:10.7554/eLife.71774
+2. Macdonald A, Baker CC, To I, Lee JA, Halchenko YO. STAMPED principles for reproducible research objects. [venue/preprint and year to fill in]
+3. Halchenko YO, et al. DataLad: distributed system for joint management of code, data, and their relationship. J Open Source Softw. 2021;6(63):3262. doi:10.21105/joss.03262
+4. Zhao C, et al. BABS: BIDS App Bootstrap. Imaging Neurosci. 2024. doi:10.1162/imag_a_00074 [verify]
+5. Wagner AS, et al. FAIRly big: a framework for computationally reproducible processing of large-scale data. Sci Data. 2022;9:80. doi:10.1038/s41597-022-01163-2
 
 ## Open for co-authors
+
+- Title, scoped to mechababs; alternatives: "mechababs: Orchestrating BABS Across Many BIDS Studies for Reproducible OpenNeuro Derivatives"; "mechababs: From One BIDS App Run to a Whole Archive, With Every Derivative Recorded".
 
 - Scale wording: the sweeps are one job per dataset; the text says so, check it doesn't overclaim elsewhere.
 - "over a thousand public BIDS datasets": check the current OpenNeuro count.
 - Re-computability: we claim recorded and re-executable in place only; is a `datalad rerun` demonstrated by the deadline, so Results can say so?
-- References: FAIRly big (Wagner AS, et al. Sci Data. 2022;9:80) was swapped out for STAMPED to stay at five; con-duct has no reference slot.
+- References: fMRIPrep (Esteban O, et al. Nat Methods. 2019;16:111-116) dropped to keep FAIRly big and STAMPED within five; it stays named in the text. con-duct has no reference slot.
 - FreeSurfer 8 version: the app config is `FreeSurfer-8.2.0`; confirm the container really runs 8.2.0.
 - Opt in to the Software Demo Oral Session and the Open Science SIG Reproducibility Challenge?
 - Categories and keywords: see the planned answers in the tracking doc.
