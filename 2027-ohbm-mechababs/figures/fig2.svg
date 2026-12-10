@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="640" viewBox="0 0 1000 640">
+<rect width="1000" height="640" fill="#ffffff"/>
+<rect x="14" y="14" width="508" height="612" fill="#e6e6e6"/>
+<rect x="14" y="14" width="508" height="46" fill="#333333"/>
+<text x="28" y="46" font-family="'Latin Modern Sans Demi Cond', 'Droid Sans', sans-serif" font-size="26" fill="#ffffff">BIDS study</text>
+<g transform="translate(412,68)"><path d="M0,32.832 L48.0,51.84 L96,32.832 L96,42.5088 L48.0,61.5168 L0,42.5088 Z" fill="#333333"/><path d="M0,21.427200000000003 L48.0,40.43520000000001 L96,21.427200000000003 L96,31.104000000000006 L48.0,50.112 L0,31.104000000000006 Z" fill="#333333"/><path d="M0,17.28 L48.0,0 L96,17.28 L48.0,34.56 Z" fill="#333333"/><text x="48.0" y="23.28" text-anchor="middle" font-family="'Latin Modern Sans Demi Cond', 'Droid Sans', sans-serif" font-size="17" fill="#ffffff">study</text></g>
+<text x="30" y="96" font-family="'Latin Modern Mono Prop', 'DejaVu Sans Mono', monospace" font-size="19" fill="#000000">study-ds000001/</text>
+<text x="54" y="125" font-family="'Latin Modern Mono Prop', 'DejaVu Sans Mono', monospace" font-size="19" fill="#000000">dataset_description.json</text>
+<text x="54" y="154" font-family="'Latin Modern Mono Prop', 'DejaVu Sans Mono', monospace" font-size="19" fill="#000000">README.md</text>
+<text x="54" y="183" font-family="'Latin Modern Mono Prop', 'DejaVu Sans Mono', monospace" font-size="19" fill="#000000">sourcedata/</text>
+<rect x="72" y="191" width="438" height="26" fill="#b3b3b3"/>
+<g transform="translate(488,192)"><rect x="0" y="0" width="22" height="22" rx="4" fill="#f2f2f2" stroke="#9b9b9b" stroke-width="1.2"/><path d="M4.4,15.84 C5.5,6.6 13.2,4.84 16.28,11.0" fill="none" stroke="#6aa84f" stroke-width="3.08" stroke-linecap="round"/><path d="M12.76,11.0 L18.919999999999998,9.24 L18.04,16.28 Z" fill="#6aa84f"/></g>
+<text x="78" y="212" font-family="'Latin Modern Mono Prop', 'DejaVu Sans Mono', monospace" font-size="19" fill="#000000">ds000001/</text>
+<text x="54" y="241" font-family="'Latin Modern Mono Prop', 'DejaVu Sans Mono', monospace" font-size="19" fill="#000000">derivatives/</text>
+<rect x="72" y="249" width="438" height="26" fill="#b3b3b3"/>
+<g transform="translate(488,250)"><rect x="0" y="0" width="22" height="22" rx="4" fill="#f2f2f2" stroke="#9b9b9b" stroke-width="1.2"/><path d="M4.4,15.84 C5.5,6.6 13.2,4.84 16.28,11.0" fill="none" stroke="#6aa84f" stroke-width="3.08" stroke-linecap="round"/><path d="M12.76,11.0 L18.919999999999998,9.24 L18.04,16.28 Z" fill="#6aa84f"/></g>
+<text x="78" y="270" font-family="'Latin Modern Mono Prop', 'DejaVu Sans Mono', monospace" font-size="19" fill="#000000">MRIQC-0.16.1/</text>
+<rect x="72" y="278" width="438" height="26" fill="#b3b3b3"/>
+<g transform="translate(488,279)"><rect x="0" y="0" width="22" height="22" rx="4" fill="#f2f2f2" stroke="#9b9b9b" stroke-width="1.2"/><path d="M4.4,15.84 C5.5,6.6 13.2,4.84 16.28,11.0" fill="none" stroke="#6aa84f" stroke-width="3.08" stroke-linecap="round"/><path d="M12.76,11.0 L18.919999999999998,9.24 L18.04,16.28 Z" fill="#6aa84f"/></g>
+<text x="78" y="299" font-family="'Latin Modern Mono Prop', 'DejaVu Sans Mono', monospace" font-size="19" fill="#000000">fMRIPrep-21.0.1/</text>
+<rect x="72" y="307" width="438" height="26" fill="#ffe5b8"/>
+<g transform="translate(488,308)"><rect x="0" y="0" width="22" height="22" rx="4" fill="#f2f2f2" stroke="#9b9b9b" stroke-width="1.2"/><path d="M4.4,15.84 C5.5,6.6 13.2,4.84 16.28,11.0" fill="none" stroke="#6aa84f" stroke-width="3.08" stroke-linecap="round"/><path d="M12.76,11.0 L18.919999999999998,9.24 L18.04,16.28 Z" fill="#6aa84f"/></g>
+<text x="78" y="328" font-family="'Latin Modern Mono Prop', 'DejaVu Sans Mono', monospace" font-size="19" fill="#000000">FreeSurfer-8.2.0+ds000001+c8/</text>
+<text x="54" y="357" font-family="'Latin Modern Mono Prop', 'DejaVu Sans Mono', monospace" font-size="19" fill="#000000">.mechababs/campaigns/c8/</text>
+<text x="78" y="386" font-family="'Latin Modern Mono Prop', 'DejaVu Sans Mono', monospace" font-size="19" fill="#000000">campaign.yaml</text>
+<text x="78" y="415" font-family="'Latin Modern Mono Prop', 'DejaVu Sans Mono', monospace" font-size="19" fill="#000000">bids-app-configs/   clusters/</text>
+<text x="78" y="444" font-family="'Latin Modern Mono Prop', 'DejaVu Sans Mono', monospace" font-size="19" fill="#000000">pyproject.toml   uv.lock</text>
+<rect x="26" y="483" width="484" height="96" fill="#ffffff" stroke="#4d4d4d" stroke-width="1.5"/>
+<rect x="26" y="483" width="14" height="96" fill="#4d4d4d"/>
+<text x="33" y="537" text-anchor="middle" font-family="'Latin Modern Sans Demi Cond', 'Droid Sans', sans-serif" font-size="20" fill="#ffffff">!</text>
+<text x="48" y="507" font-family="'Latin Modern Sans', 'Droid Sans', sans-serif" font-style="italic" font-size="15" fill="#000000">Raw data and every derivative are separate DataLad datasets,</text>
+<text x="48" y="527" font-family="'Latin Modern Sans', 'Droid Sans', sans-serif" font-style="italic" font-size="15" fill="#000000">linked as subdatasets. mechababs adds its derivative beside</text>
+<text x="48" y="547" font-family="'Latin Modern Sans', 'Droid Sans', sans-serif" font-style="italic" font-size="15" fill="#000000">the existing ones and records its campaign: configurations and</text>
+<text x="48" y="567" font-family="'Latin Modern Sans', 'Droid Sans', sans-serif" font-style="italic" font-size="15" fill="#000000">the locked environment, each step a datalad run commit.</text>
+<rect x="548" y="14" width="438" height="612" fill="#e6e6e6"/>
+<rect x="548" y="14" width="438" height="46" fill="#333333"/>
+<text x="562" y="46" font-family="'Latin Modern Sans Demi Cond', 'Droid Sans', sans-serif" font-size="26" fill="#ffffff">Derivative</text>
+<g transform="translate(876,68)"><path d="M0,32.832 L48.0,51.84 L96,32.832 L96,42.5088 L48.0,61.5168 L0,42.5088 Z" fill="#333333"/><path d="M0,21.427200000000003 L48.0,40.43520000000001 L96,21.427200000000003 L96,31.104000000000006 L48.0,50.112 L0,31.104000000000006 Z" fill="#333333"/><path d="M0,17.28 L48.0,0 L96,17.28 L48.0,34.56 Z" fill="#333333"/><text x="48.0" y="23.28" text-anchor="middle" font-family="'Latin Modern Sans Demi Cond', 'Droid Sans', sans-serif" font-size="17" fill="#ffffff">deriv.</text></g>
+<text x="564" y="96" font-family="'Latin Modern Mono Prop', 'DejaVu Sans Mono', monospace" font-size="19" fill="#000000">FreeSurfer-8.2.0+ds000001+c8/</text>
+<text x="588" y="125" font-family="'Latin Modern Mono Prop', 'DejaVu Sans Mono', monospace" font-size="19" fill="#000000">sub-01/</text>
+<text x="588" y="154" font-family="'Latin Modern Mono Prop', 'DejaVu Sans Mono', monospace" font-size="19" fill="#000000">code/</text>
+<rect x="582" y="162" width="392" height="26" fill="#b3b3b3"/>
+<g transform="translate(952,163)"><rect x="0" y="0" width="22" height="22" rx="4" fill="#f2f2f2" stroke="#9b9b9b" stroke-width="1.2"/><path d="M4.4,15.84 C5.5,6.6 13.2,4.84 16.28,11.0" fill="none" stroke="#6aa84f" stroke-width="3.08" stroke-linecap="round"/><path d="M12.76,11.0 L18.919999999999998,9.24 L18.04,16.28 Z" fill="#6aa84f"/></g>
+<text x="588" y="183" font-family="'Latin Modern Mono Prop', 'DejaVu Sans Mono', monospace" font-size="19" fill="#000000">containers/</text>
+<rect x="582" y="191" width="392" height="26" fill="#b3b3b3"/>
+<g transform="translate(952,192)"><rect x="0" y="0" width="22" height="22" rx="4" fill="#f2f2f2" stroke="#9b9b9b" stroke-width="1.2"/><path d="M4.4,15.84 C5.5,6.6 13.2,4.84 16.28,11.0" fill="none" stroke="#6aa84f" stroke-width="3.08" stroke-linecap="round"/><path d="M12.76,11.0 L18.919999999999998,9.24 L18.04,16.28 Z" fill="#6aa84f"/></g>
+<text x="588" y="212" font-family="'Latin Modern Mono Prop', 'DejaVu Sans Mono', monospace" font-size="19" fill="#000000">sourcedata/raw/</text>
+<text x="588" y="241" font-family="'Latin Modern Mono Prop', 'DejaVu Sans Mono', monospace" font-size="19" fill="#000000">logs/sub-01/</text>
+<text x="612" y="270" font-family="'Latin Modern Mono Prop', 'DejaVu Sans Mono', monospace" font-size="19" fill="#000000">…_usage.jsonl   …_info.json</text>
+<rect x="560" y="309" width="414" height="76" fill="#ffffff" stroke="#4d4d4d" stroke-width="1.5"/>
+<rect x="560" y="309" width="14" height="76" fill="#4d4d4d"/>
+<text x="567" y="353" text-anchor="middle" font-family="'Latin Modern Sans Demi Cond', 'Droid Sans', sans-serif" font-size="20" fill="#ffffff">!</text>
+<text x="582" y="333" font-family="'Latin Modern Sans', 'Droid Sans', sans-serif" font-style="italic" font-size="15" fill="#000000">Each BABS job is a datalad run commit here: the command,</text>
+<text x="582" y="353" font-family="'Latin Modern Sans', 'Droid Sans', sans-serif" font-style="italic" font-size="15" fill="#000000">the container and the exact inputs. con-duct records each</text>
+<text x="582" y="373" font-family="'Latin Modern Sans', 'Droid Sans', sans-serif" font-style="italic" font-size="15" fill="#000000">job's resource use under logs/.</text>
+<path d="M516,320 C538,320 528,104 548,104" fill="none" stroke="#ffe5b8" stroke-width="12"/>
+</svg>
