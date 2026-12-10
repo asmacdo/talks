@@ -18,16 +18,17 @@ Presenting author Austin Macdonald
 
 OpenNeuro hosts over a thousand public BIDS datasets,^1 and several groups already produce derivatives for them, each with its own tools, options and way of recording provenance.
 A researcher combining derivatives across producers has to reconcile those differences dataset by dataset.
-With those producers, we set out to agree on shared options and run them archive-wide, as pipelines of whichever BIDS Apps a derivative needs, producing research objects that meet the STAMPED principles:^2 Self-contained, Tracked, Actionable, Modular, Portable, Ephemeral and Distributable.
+In collaboration with OpenNeuro derivative producers, we set out to agree on shared options and run them archive-wide, as pipelines of whichever BIDS Apps a derivative needs, producing research objects that meet the STAMPED principles:^2 Self-contained, Tracked, Actionable, Modular, Portable, Ephemeral and Distributable.
 
 ## Methods
 
 **Layout: the BIDS study.** Each OpenNeuro dataset is wrapped in a BIDS study (`DatasetType: "study"`, BIDS 1.10.1): the raw dataset sits under `sourcedata/`, and each derivative is a DataLad^3 dataset under `derivatives/`, created in its final home and never moved.
 The studies are members of one superstudy, OpenNeuroStudies.
 
-**Decisions.** Options for each app are agreed in an open forum of OpenNeuro derivative producers and recorded with their rationale in a public opinions repository.
+**Decisions.** The agreed options for each app are recorded with their rationale in a public opinions repository.
 
 **Execution.** BABS^4 runs one containerized BIDS App over one dataset on an HPC cluster, as one parallel job per subject or session, following the FAIRly big pattern:^5 each job clones its inputs into throwaway scratch, runs the container, and records the run with `datalad run` inside the derivative.
+
 **Pipelines.** mechababs, which we developed on top of BABS, runs a campaign: app configurations × a cluster configuration × many studies.
 An app configuration names any containerized BIDS App and its options; a pipeline is a set of them, where a stage declares the stage it depends on and BABS feeds it the producer's derivative as input.
 The same pipeline moves to another cluster by swapping the cluster configuration.
