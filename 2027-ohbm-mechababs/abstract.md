@@ -16,9 +16,9 @@ Presenting author Austin Macdonald
 
 ## Introduction
 
-OpenNeuro hosts over a thousand public BIDS datasets,^1 and several groups already produce derivatives for them, each with its own tools, options and way of recording provenance.
+OpenNeuro hosts 1,969 public datasets (December 2026),^1 and for its MRI datasets several groups already produce derivatives, each with its own tools, options and way of recording provenance.
 A researcher combining derivatives across producers has to reconcile those differences dataset by dataset.
-In collaboration with OpenNeuro derivative producers, we set out to agree on shared options and run them archive-wide, as pipelines of whichever BIDS Apps a derivative needs, producing research objects that meet the STAMPED principles:^2 Self-contained, Tracked, Actionable, Modular, Portable, Ephemeral and Distributable.
+In collaboration with OpenNeuro derivative producers, we set out to agree on shared options and run them archive-wide, as pipelines of whichever BIDS Apps a derivative needs, producing research objects that are consistent across the archive and meet the STAMPED principles:^2 Self-contained, Tracked, Actionable, Modular, Portable, Ephemeral and Distributable.
 
 ## Methods
 
@@ -39,7 +39,7 @@ A level-triggered reconciler advances each dataset × app pair one step per pass
 
 ## Results
 
-The result is a derivative that accounts for itself (Figure 2).
+Every pipeline stage yields a self-contained derivative, designed to carry its full provenance and be re-executable (Figure 2).
 Each derivative carries the `datalad run` record, container, composed configuration and con-duct record of every job; the study carries the campaign and a `datalad run` record of each initialize and merge (Figure 1).
 In STAMPED terms the study is Self-contained, Tracked by git and git-annex, Actionable through its run records, Modular (one derivative per app and dataset), Portable across clusters (a reproducer supplies only their own FreeSurfer license), Ephemeral in execution, and Distributable from DataLad repositories.
 
@@ -83,7 +83,6 @@ Numbered in order of first citation, as AMA requires.
 - SimBIDS: count it as a fourth BIDS App, and mention the end-to-end tests (simulated app on a containerized SLURM cluster)? Not in the text yet.
 
 - Scale wording: the sweeps are one job per dataset; the text says so, check it doesn't overclaim elsewhere.
-- "over a thousand public BIDS datasets": check the current OpenNeuro count.
 - Re-computability: we claim recorded and re-executable in place only; is a `datalad rerun` demonstrated by the deadline, so Results can say so?
 - References: fMRIPrep (Esteban O, et al. Nat Methods. 2019;16:111-116) dropped to keep FAIRly big and STAMPED within five; it stays named in the text. con-duct has no reference slot.
 - FreeSurfer 8 version: the app config is `FreeSurfer-8.2.0`; confirm the container really runs 8.2.0.
