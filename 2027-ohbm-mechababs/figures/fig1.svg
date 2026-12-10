@@ -3,6 +3,7 @@
 <rect x="20" y="16" width="46" height="46" rx="6" fill="#333333"/>
 <text x="43" y="49" text-anchor="middle" font-family="'Latin Modern Sans Demi Cond', 'Droid Sans', sans-serif" font-size="30" fill="#ffffff">A</text>
 <text x="82" y="49" text-anchor="start" font-family="'Latin Modern Sans Demi Cond', 'Droid Sans', sans-serif" font-size="28" fill="#000000">BABS: one dataset × one app</text>
+<text x="1380" y="49" text-anchor="end" font-family="'Latin Modern Mono Prop', 'DejaVu Sans Mono', monospace" font-size="20" fill="#000000">github.com/PennLINC/babs</text>
 <g transform="translate(65,206)"><path d="M0,44.459999999999994 L65.0,70.19999999999999 L130,44.459999999999994 L130,57.56399999999999 L65.0,83.30399999999999 L0,57.56399999999999 Z" fill="#333333"/><path d="M0,29.016 L65.0,54.756 L130,29.016 L130,42.12 L65.0,67.85999999999999 L0,42.12 Z" fill="#333333"/><path d="M0,23.4 L65.0,0 L130,23.4 L65.0,46.8 Z" fill="#333333"/><text x="65.0" y="29.4" text-anchor="middle" font-family="'Latin Modern Sans Demi Cond', 'Droid Sans', sans-serif" font-size="17" fill="#ffffff">raw</text></g>
 <text x="130" y="326" text-anchor="middle" font-family="'Latin Modern Sans Demi Cond', 'Droid Sans', sans-serif" font-size="22" fill="#000000">source dataset</text>
 <line x1="215" y1="266" x2="379" y2="266" stroke="#333333" stroke-width="6"/>
@@ -32,6 +33,7 @@
 <rect x="20" y="496" width="46" height="46" rx="6" fill="#333333"/>
 <text x="43" y="529" text-anchor="middle" font-family="'Latin Modern Sans Demi Cond', 'Droid Sans', sans-serif" font-size="30" fill="#ffffff">B</text>
 <text x="82" y="529" text-anchor="start" font-family="'Latin Modern Sans Demi Cond', 'Droid Sans', sans-serif" font-size="28" fill="#000000">mechababs: many studies × one pipeline</text>
+<text x="1380" y="529" text-anchor="end" font-family="'Latin Modern Mono Prop', 'DejaVu Sans Mono', monospace" font-size="20" fill="#000000">github.com/con/mechababs</text>
 <rect x="600" y="502" width="460" height="48" rx="10" fill="#ffe5b8"/>
 <text x="830" y="534" text-anchor="middle" font-family="'Latin Modern Sans Demi Cond', 'Droid Sans', sans-serif" font-size="21" fill="#000000">one pipeline: app configs agreed by consensus</text>
 <line x1="830" y1="550" x2="830" y2="578" stroke="#333333" stroke-width="6"/>
