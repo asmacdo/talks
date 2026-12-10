@@ -79,6 +79,9 @@ Numbered in order of first citation, as AMA requires.
 
 ## Open for co-authors
 
+- Length: 653 words, 3 over; trim after Yarik's read on direction.
+- OpenNeuro count "1,969 public datasets" is from the https://openneuro.org front page, read December 2026.
+
 - Title: angle is "pipelines of any BIDS Apps" (Austin 2026-12-09); fMRIPrep and FreeSurfer named in the text, never as references.
 - SimBIDS: count it as a fourth BIDS App, and mention the end-to-end tests (simulated app on a containerized SLURM cluster)? Not in the text yet.
 
