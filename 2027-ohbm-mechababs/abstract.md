@@ -23,20 +23,18 @@ Our pipeline is assembled from modular, reusable components, and actively improv
 
 ## Methods
 
-**Consensus.** The options for each BIDS App (MRIQC, fMRIPrep, FreeSurfer 8) were determined as a community effort, in open discussion among OpenNeuro derivative producers, which also settled on a staged sweep: FreeSurfer 8 first, then fMRIPrep.
+**Consensus.** The options for each BIDS App (MRIQC, fMRIPrep, FreeSurfer 8) were determined as a community effort, in open discussion among OpenNeuro derivative producers.
 
-**Components.** Each part below is usable on its own, and fixes found while using it go to its upstream project rather than staying local.
+**Components.** Each component is responsible for its own scope; rather than building one monolith, we improved existing projects and built only the missing orchestration layer.
 
 *Layout.* The raw data and each derivative are kept as separate DataLad^3 datasets, bundled together in a BIDS study (`DatasetType: "study"`, added in BIDS 1.10.1).
 The studies are members of one superstudy, OpenNeuroStudies, which links raw data to its derivatives across the archive.
 
-*Execution.* BABS^4 runs one containerized BIDS App over one dataset on an HPC cluster, as one parallel job per subject or session, following the FAIRly big pattern:^5 each job runs in an ephemeral environment, executing the app's container inside a `datalad run`, which records machine-actionable provenance in the derivative's commit history.
+*Execution.* BABS^4 runs one containerized BIDS App over one dataset on an HPC cluster, as parallel jobs, one per subject or session, following the FAIRly big pattern:^5 each job runs in an ephemeral environment, executing the app's container inside a `datalad run`, which records machine-actionable provenance of all components and the exact actions taken in the derivative's commit history.
 
-*Orchestration.* mechababs began as an assistant for running BABS over many datasets and grew into an orchestrator of "campaigns": a BIDS App pipeline × a cluster configuration × many studies.
-A pipeline is a set of configurations, one per BIDS App and its options; a stage may depend on another, whose derivative BABS feeds it as input.
-Site-specific settings are kept in the cluster configuration, so that a pipeline can move between clusters.
-The campaign, including a lock file that pins the orchestration environment, is committed inside the study.
-A level-triggered reconciler advances each dataset × app pair through initialize, submit and merge, so an interrupted campaign resumes where it stands, and a failure stops only its own dataset, which can be repaired and rerun.
+*Orchestration.* mechababs runs BABS across many studies as a campaign: a pipeline of BIDS App configurations × a cluster configuration × many studies.
+A stage may depend on another, whose derivative BABS feeds it as input, and site-specific settings stay in the cluster configuration, so that a pipeline can move between clusters.
+mechababs applies the same principles one level up: each orchestration step is recorded with `datalad run` in the study, together with its configurations and pinned software environment, and an interrupted campaign resumes where it stands.
 
 *Tooling.* Container images come from ReproNim/containers, a versioned DataLad collection of BIDS Apps, which we tuned and updated for this work; the exact container version is recorded automatically in the `datalad run` provenance.
 con-duct wraps every job, recording its command, exit status, and memory and CPU use over time, so users, and later reproducers, can size resource requests.
@@ -52,19 +50,22 @@ In STAMPED terms the study is Self-contained, Tracked by git and git-annex, Acti
 A four-stage pipeline (MRIQC, then fMRIPrep anatomical, minimal and full) completed end to end on one dataset.
 Breadth sweeps ran fMRIPrep `--level full` on one subject from each of 27 chosen OpenNeuro datasets (25 merged) and FreeSurfer 8 on one subject or session from each of 31 (27 merged), each failure traced to a cause and reported upstream.
 
-**Size, the open problem.** The 25 single-subject fMRIPrep `full` derivatives total 478 GiB (median 18 GiB per subject), 78% of it template-space BOLD, so the community is weighing what to store and what to regenerate on demand.
-In a first test (one run), fMRIPrep regenerated that template-space BOLD byte-identically from the run's own recorded configuration; bit-identical re-execution in general is not yet established.
+**Size.** The 25 single-subject fMRIPrep `full` derivatives total 478 GiB (median 18 GiB per subject), 78% of it template-space BOLD.
+fMRIPrep's `minimal` and `resampling` levels aim to keep only what cannot easily be regenerated, but do not yet produce everything users need, so we run `full`; improving those levels upstream would let the large outputs be regenerated rather than stored.
 
 ## Conclusions
 
 Scaling preprocessing across an archive takes collaboration and consensus building, and structuring outputs for transparent provenance and reproducibility, before it takes compute.
-Holding the whole effort to STAMPED, and building it from reusable components improved upstream, keeps every derivative traceable to the command, container and options that produced it.
+Following the STAMPED guidelines across the whole effort, and building it from reusable components improved upstream, keeps every derivative traceable to the command, container and options that produced it.
 Next is scaling up the compute: FreeSurfer 8 → fMRIPrep over whole datasets.
 
 ## Figures
 
-**Figure 1 (proposed, per Yarik): the effort from OpenNeuroStudies down.**
-Reuse and tune the STAMPED artwork from ReproNim/containers-artwork (`repronim-containers-stamped_tuned`) to show OpenNeuroStudies → BIDS study → derivative, and the components at each level.
+**Figure 1 (draft, per Yarik): the effort from OpenNeuroStudies down.**
+
+![Figure 1 draft: STAMPED artwork, untuned](figures/fig1.png)
+
+Draft is `figures/artwork/noyoda.svg` as-is (ReproNim/containers-artwork@eae4ec52, `repronim-containers-stamped_tuned`; the other six panels sit beside it). To tune: its layout panel shows `rawbids/` + `analysis-A/`, ours is a BIDS study with `sourcedata/` + `derivatives/`; add OpenNeuroStudies at the top and BABS/mechababs at the derivative level.
 Caption: OpenNeuroStudies holds one BIDS study per OpenNeuro dataset; each study holds the raw data, its derivatives (DataLad datasets) and the campaign that made them. mechababs records orchestration in the study; BABS records each containerized job inside the derivative.
 
 **Figure 2 (proposed): anatomy of a derivative.**
@@ -84,12 +85,12 @@ Numbered in order of first citation, as AMA requires.
 
 ## Open for co-authors
 
+- Title: wanted in the vein of Yarik's "Agreeing to agree to scale up and distribute preprocessing of OpenNeuro datasets in a reproducible fashion", but not literally (Austin); candidates in chat.
 - Length: well over 650 while all ten topics are in; trim after the next read.
 - OpenNeuro count "1,969 public datasets" is from the https://openneuro.org front page, read December 2026.
-- Size numbers (478 GiB, median 18 GiB, 78% template-space BOLD) and the one-run byte-identical regeneration are from the c6 records and the resampling-cost tests; check the wording claims no more than n = 1.
+- Size numbers (478 GiB, median 18 GiB, 78% template-space BOLD) are from the c6 records. The one-run byte-identical regeneration test is cut (talking point, not abstract); leaving it out claims nothing.
 - reproseed: confirm the one-line description, and whether "a step toward" is the right strength since our runs do not use it yet.
 - ReproNim/containers "tuned and updated for this work": name what changed, if a co-author asks.
-- "The community settled on a staged sweep": the 2026-11-11 OpenNeuro meeting; confirm that reads fairly to the people who were there.
 - Upstream contributions are counted in the tracking doc for the poster, not here.
 - SimBIDS: count it as a fourth BIDS App, and mention the end-to-end tests? Not in the text yet.
 - Re-computability: we claim recorded and re-executable in place only; is a `datalad rerun` demonstrated by the deadline, so Results can say so?
