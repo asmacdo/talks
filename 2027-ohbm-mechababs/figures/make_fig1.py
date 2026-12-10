@@ -18,7 +18,7 @@ import sys
 from xml.sax.saxutils import escape
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from make_fig2 import CONNECT, DARK, NOTE, NOTEF, PANEL, SANS, stack_icon  # noqa: E402
+from make_fig2 import CONNECT, DARK, MONO, NOTE, NOTEF, PANEL, SANS, stack_icon  # noqa: E402
 
 W, H = 1400, 1110
 
@@ -81,6 +81,7 @@ def down_arrow(x, y1, y2):
 
 def part_a(logo_dir, top):
     p = part_label(20, top, "A", "BABS: one dataset × one app")
+    p.append(text(W - 20, top + 33, "github.com/PennLINC/babs", size=20, anchor="end", family=MONO))
     mid = top + 250
     # input
     p.append(stack_icon(65, top + 190, "raw", w=130))
@@ -116,6 +117,7 @@ def part_a(logo_dir, top):
 
 def part_b(logo_dir, top):
     p = part_label(20, top, "B", "mechababs: many studies × one pipeline")
+    p.append(text(W - 20, top + 33, "github.com/con/mechababs", size=20, anchor="end", family=MONO))
     # one set of pipeline configs, agreed by consensus
     cx = 830
     p.append(f'<rect x="{cx-230}" y="{top+6}" width="460" height="48" rx="10" fill="{CONNECT}"/>')
