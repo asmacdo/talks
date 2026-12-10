@@ -1,16 +1,19 @@
 #!/usr/bin/env python3
-"""Generate Figure 2: a BIDS study and one of its derivatives, as produced by campaign c8.
+"""Generate Figure 2: a BIDS study, one of its derivatives, and one job's con-duct record, from campaign c8.
 
 Trees are the real c8 delivery (hub asmacdo/study-ds000001-c8 and
 asmacdo/ds000001-FreeSurfer-8.2.0-c8, branch c8-preview), trimmed for legibility.
 Style follows ReproNim/containers-artwork's STAMPED BIDS-study panel.
+The third column embeds the stock `con-duct plot` of that job's usage record
+(data/c8-ds000001-sub-01_usage.jsonl), rendered to SVG beforehand.
 
-Usage: make_fig2.py OUT.svg
+Usage: make_fig2.py OUT.svg DUCT_PLOT.svg
 """
+import base64
 import sys
 from xml.sax.saxutils import escape
 
-W, H = 1000, 640
+W, H = 1400, 640
 DARK, BAND, CONNECT, PANEL, NOTE = "#333333", "#b3b3b3", "#ffe5b8", "#e6e6e6", "#4d4d4d"
 GREEN = "#6aa84f"
 MONO = "'Latin Modern Mono Prop', 'DejaVu Sans Mono', monospace"
@@ -116,17 +119,61 @@ def panel(x, y, w, title, rows, notes, glyph):
     return out, anchors
 
 
-def main(path):
+DUCT_BULLETS = [
+    ("exit 0 after 2 h 29 min", True),
+    ("peak memory 28.4 GB", True),
+    ("CPU 145% of 2 cores, on average", True),
+    ("8,843 samples of every process in the job", False),
+    ("the exact command line", False),
+    ("host CPUs, memory and OS", False),
+    ("the scheduler's environment (SLURM_*)", False),
+    ("stdout and stderr", False),
+]
+
+
+def duct_panel(x, y, w, plot_path):
+    with open(plot_path, "rb") as f:
+        b64 = base64.b64encode(f.read()).decode()
+    pw = w - 20
+    ph = pw * 0.75
+    out = [
+        f'<rect x="{x}" y="{y}" width="{w}" height="{H-y-14}" fill="{PANEL}"/>',
+        f'<rect x="{x}" y="{y}" width="{w}" height="46" fill="{DARK}"/>',
+        f'<text x="{x+14}" y="{y+32}" font-family="{SANS}" font-size="26" fill="#ffffff">Job record (con-duct)</text>',
+        f'<rect x="{x+10}" y="{y+58}" width="{pw}" height="{ph}" fill="#ffffff"/>',
+        f'<image x="{x+10}" y="{y+58}" width="{pw}" height="{ph}" '
+        f'href="data:image/svg+xml;base64,{b64}" preserveAspectRatio="xMidYMid meet"/>',
+    ]
+    by = y + 58 + ph + 34
+    for text, bold in DUCT_BULLETS:
+        weight = ' font-weight="bold"' if bold else ""
+        out.append(f'<circle cx="{x+22}" cy="{by-6}" r="4" fill="{DARK}"/>')
+        out.append(
+            f'<text x="{x+34}" y="{by}" font-family="{NOTEF}" font-size="17"{weight} '
+            f'fill="#000000">{escape(text)}</text>'
+        )
+        by += 26
+    return out
+
+
+def main(path, plot_path):
     left_x, left_w, right_x, right_w, top = 14, 508, 548, 438, 14
+    duct_x, duct_w = 1012, 374
     parts = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">',
         f'<rect width="{W}" height="{H}" fill="#ffffff"/>',
     ]
     lp, la = panel(left_x, top, left_w, "BIDS study", STUDY, STUDY_NOTES, "study")
-    rp, _ = panel(right_x, top, right_w, "Derivative", DERIV, DERIV_NOTES, "deriv.")
+    rp, ra = panel(right_x, top, right_w, "Derivative", DERIV, DERIV_NOTES, "deriv.")
     # connector: from our derivative's row in the study to the derivative panel
     _, oy = la["FreeSurfer-8.2.0+ds000001+c8/"]
-    parts += lp + rp
+    parts += lp + rp + duct_panel(duct_x, top, duct_w, plot_path)
+    # connector: from the derivative's logs/ row to the con-duct panel
+    _, ly = ra["logs/sub-01/"]
+    parts.append(
+        f'<path d="M{right_x+right_w-6},{ly-8} C{right_x+right_w+14},{ly-8} {duct_x-14},{top+90} {duct_x},{top+90}" '
+        f'fill="none" stroke="{CONNECT}" stroke-width="12"/>'
+    )
     parts.append(
         f'<path d="M{left_x+left_w-6},{oy-8} C{left_x+left_w+16},{oy-8} {right_x-20},{top+90} {right_x},{top+90}" '
         f'fill="none" stroke="{CONNECT}" stroke-width="12"/>'
@@ -137,4 +184,4 @@ def main(path):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    main(sys.argv[1], sys.argv[2])
