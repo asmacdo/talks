@@ -40,7 +40,7 @@ A level-triggered reconciler advances each dataset × app pair one step per pass
 
 The result is a derivative that accounts for itself (Figure 2).
 Each derivative carries the `datalad run` record, container, composed configuration and con-duct record of every job; the study carries the campaign and a `datalad run` record of each initialize and merge (Figure 1).
-In STAMPED terms the study is Self-contained, Tracked by git and git-annex, Actionable through its run records, Modular (one derivative per app and dataset), Ephemeral in execution, and Distributable from Datalad repositories.
+In STAMPED terms the study is Self-contained, Tracked by git and git-annex, Actionable through its run records, Modular (one derivative per app and dataset), Portable across clusters (a reproducer supplies only their own FreeSurfer license), Ephemeral in execution, and Distributable from DataLad repositories.
 
 As evidence, mechababs has run end to end on multiple clusters, and has run three BIDS Apps on real data (MRIQC, fMRIPrep, FreeSurfer 8).
 A four-stage pipeline (MRIQC, then fMRIPrep anatomical, minimal and full) completed end to end on one dataset.
