@@ -24,11 +24,11 @@ In collaboration with the OpenNeuro community, we set out to agree on shared opt
 
 **Layout: the BIDS study.** Each OpenNeuro dataset is wrapped in a BIDS study (`DatasetType: "study"`, BIDS 1.10.1): the raw dataset sits under `sourcedata/`, and each derivative is a DataLad^3 dataset under `derivatives/`.
 
-**Decisions.** The agreed options for each app are recorded with their rationale in a public opinions repository (github.com/OpenNeuroDerivatives/fmriprepDerivatives).
+**Decisions.** The options for each app were determined as a community effort, in open discussion among OpenNeuro derivative producers.
 
 **Execution.** BABS^4 runs one containerized BIDS App over one dataset on an HPC cluster, as one parallel job per subject or session, following the FAIRly big pattern:^5 each job clones its inputs into throwaway scratch, runs the container, and records the run with `datalad run` inside the derivative.
 
-**Pipelines.** mechababs, which we developed on top of BABS, runs a campaign: a BIDS App pipeline × a cluster configuration × many studies.
+**Pipelines.** mechababs runs a campaign of many BABS executions: a BIDS App pipeline × a cluster configuration × many studies.
 A pipeline is a set of configurations, one per containerized BIDS App and its options; a stage may depend on another, whose derivative BABS feeds it as input.
 Site-specific settings are kept in the cluster configuration, so that a pipeline can move between clusters.
 The campaign, including a lock file that pins the orchestration environment, is committed inside the study.
@@ -50,7 +50,7 @@ The jobs' own records give FreeSurfer 8 a median of about 1.5 h on 2 CPUs and ab
 ## Conclusions
 
 Processing an archive is less a compute problem than a bookkeeping one.
-Separating decisions (an opinions repository), layout (BIDS studies) and execution (BABS, mechababs, DataLad, con-duct) lets each evolve on its own.
+Separating decisions (a community effort), layout (BIDS studies) and execution (BABS, mechababs, DataLad, con-duct) lets each evolve on its own.
 Each BIDS App is a configuration file. The sweeps now continue as a FreeSurfer 8 → fMRIPrep pipeline over whole datasets.
 All software and configurations are open source.
 
@@ -78,7 +78,7 @@ Numbered in order of first citation, as AMA requires.
 
 ## Open for co-authors
 
-- Length: 648 of 650 by `wc`; the form's own counter may differ, so trim after Yarik's read on direction.
+- Length: 646 of 650 by `wc`; the form's own counter may differ, so trim after Yarik's read on direction.
 - OpenNeuro count "1,969 public datasets" is from the https://openneuro.org front page, read December 2026.
 
 - Title: angle is "pipelines of any BIDS Apps" (Austin 2026-12-09); fMRIPrep and FreeSurfer named in the text, never as references.
