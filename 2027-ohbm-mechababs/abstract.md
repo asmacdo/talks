@@ -7,7 +7,7 @@ Framing: a software demonstration ("the software itself may be the result"), wit
 
 ## Title
 
-mechababs: Reproducible Pipelines of Arbitrary BIDS Apps at Scale
+Scaling Reproducible Preprocessing of OpenNeuro
 
 ## Authors
 
