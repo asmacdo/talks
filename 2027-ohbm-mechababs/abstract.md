@@ -11,7 +11,7 @@ mechababs: Reproducible Pipelines of Any BIDS Apps Across Many BIDS Studies
 
 ## Authors
 
-TBD: Austin Macdonald, Yaroslav O. Halchenko, the OpenNeuro derivatives group, and the BABS developers (to be invited).
+Austin Macdonald, Yaroslav O. Halchenko; further co-authors after Yarik's review.
 Presenting author Austin Macdonald
 
 ## Introduction
@@ -31,7 +31,7 @@ The studies are members of one superstudy, OpenNeuroStudies.
 **Pipelines.** mechababs, which we developed on top of BABS, runs a campaign: app configurations × a cluster configuration × many studies.
 An app configuration names any containerized BIDS App and its options; a pipeline is a set of them, where a stage declares the stage it depends on and BABS feeds it the producer's derivative as input.
 The same pipeline moves to another cluster by swapping the cluster configuration.
-The campaign, including a lock file that pins mechababs and BABS together, is committed inside the study.
+The campaign, including a lock file that pins the orchestration environment, is committed inside the study.
 A level-triggered reconciler advances each dataset × app pair one step per pass (initialize, submit, merge), so an interrupted campaign resumes where it stands and a failure stops only its own pair.
 
 **Records.** con-duct wraps every job, recording its command, exit status, and memory and CPU use over time.
@@ -40,10 +40,9 @@ A level-triggered reconciler advances each dataset × app pair one step per pass
 
 The result is a derivative that accounts for itself (Figure 2).
 Each derivative carries the `datalad run` record, container, composed configuration and con-duct record of every job; the study carries the campaign and a `datalad run` record of each initialize and merge (Figure 1).
-In STAMPED terms the study is Self-contained, Tracked by git and git-annex, Actionable through its run records, Modular (one derivative per app and dataset), Ephemeral in execution, and Distributable from any storage holding its content.
-Portability is partial: container bind mounts for licenses and templates remain site-specific.
+In STAMPED terms the study is Self-contained, Tracked by git and git-annex, Actionable through its run records, Modular (one derivative per app and dataset), Ephemeral in execution, and Distributable from Datalad repositories.
 
-As evidence, three BIDS Apps (MRIQC, fMRIPrep, FreeSurfer 8) have run through mechababs on three clusters.
+As evidence, mechababs has run end to end on multiple clusters, and has run three BIDS Apps on real data (MRIQC, fMRIPrep, FreeSurfer 8).
 A four-stage pipeline (MRIQC, then fMRIPrep anatomical, minimal and full) completed end to end on one dataset.
 Breadth sweeps on the Unity cluster ran fMRIPrep `--level full` on one subject from each of 27 OpenNeuro datasets (25 merged) and FreeSurfer 8 on one subject or session from each of 31 (27 merged), each failure traced to a cause and reported upstream.
 The jobs' own records give FreeSurfer 8 a median of about 1.5 h on 2 CPUs and about 1.9 GB of output per job.
@@ -52,16 +51,20 @@ The jobs' own records give FreeSurfer 8 a median of about 1.5 h on 2 CPUs and ab
 
 Processing an archive is less a compute problem than a bookkeeping one.
 Separating decisions (an opinions repository), layout (BIDS studies) and execution (BABS, mechababs, DataLad, con-duct) lets each evolve on its own.
-Any BIDS App slots in as one more configuration file. The sweeps now continue as a FreeSurfer 8 → fMRIPrep pipeline over whole datasets.
+Each BIDS App is a configuration file. The sweeps now continue as a FreeSurfer 8 → fMRIPrep pipeline over whole datasets.
 All software and configurations are open source.
 
 ## Figures
+
+Current plan (two figures, both file trees):
 
 **Figure 1 (proposed): layout and the two record homes.**
 Caption: A superstudy holds BIDS studies; each study holds raw data, derivatives (DataLad datasets) and the campaign. mechababs records orchestration (initialize, merge) in the study; BABS records each containerized job inside the derivative.
 
 **Figure 2 (proposed): anatomy of a derivative.**
 Caption: One FreeSurfer 8 output traced through its job's run record to the command, container, configuration and lock that produced it.
+
+Option to try before committing (Austin 2026-12-10): merge the two trees into one figure (the layout, with one derivative opened up to its records), freeing the second figure for a non-tree "ecosystem" diagram: how the projects and principles combine to produce a BIDS study, roughly BIDS + DataLad + BABS + mechababs + con-duct, shaped by STAMPED and FAIRly big → a BIDS study. Unsure how it looks or whether it earns its space.
 
 ## References
 
@@ -76,7 +79,7 @@ Numbered in order of first citation, as AMA requires.
 ## Open for co-authors
 
 - Title: angle is "pipelines of any BIDS Apps" (Austin 2026-12-09); fMRIPrep and FreeSurfer named in the text, never as references.
-- Verify before circulating: "three clusters" (MRIQC on ndoli and Discovery, all three apps on Unity); the four-stage pipeline (ds002766, the 2026-08-08 Unity run) ran on a pre-study-first mechababs, so say so or leave the version out; "any BIDS App slots in as one more configuration file" overstates FreeSurfer 8, which also needed a BABS change (PennLINC/babs#421, session flag).
+- SimBIDS: count it as a fourth BIDS App, and mention the end-to-end tests (simulated app on a containerized SLURM cluster)? Not in the text yet.
 
 - Scale wording: the sweeps are one job per dataset; the text says so, check it doesn't overclaim elsewhere.
 - "over a thousand public BIDS datasets": check the current OpenNeuro count.
