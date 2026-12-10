@@ -7,7 +7,7 @@ Framing (Yarik's review, con/talks#39): the whole effort, not only mechababs. Sp
 
 ## Title
 
-Scaling Reproducible Preprocessing of OpenNeuro MRI Datasets
+From Consensus to Derivatives: Reproducible Preprocessing of OpenNeuro at Scale
 
 ## Authors
 
@@ -85,7 +85,6 @@ Numbered in order of first citation, as AMA requires.
 
 ## Open for co-authors
 
-- Title: wanted in the vein of Yarik's "Agreeing to agree to scale up and distribute preprocessing of OpenNeuro datasets in a reproducible fashion", but not literally (Austin); candidates in chat.
 - Length: well over 650 while all ten topics are in; trim after the next read.
 - OpenNeuro count "1,969 public datasets" is from the https://openneuro.org front page, read December 2026.
 - Size numbers (478 GiB, median 18 GiB, 78% template-space BOLD) are from the c6 records. The one-run byte-identical regeneration test is cut (talking point, not abstract); leaving it out claims nothing.
