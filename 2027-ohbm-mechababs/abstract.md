@@ -3,11 +3,11 @@
 Deadline Monday 2026-12-14, 11:59 pm EST.
 Limits: the four sections plus figure captions total at most 650 words; title up to 150 characters, plain text, title case; up to 2 figures; up to 5 references, AMA style.
 Count: the body is `awk '/^## Introduction/{f=1;next} /^## Figures/{f=0} f && !/^## /' abstract.md | wc -w`, plus the caption lines (`grep '^Caption' abstract.md | sed 's/^Caption: //' | wc -w`).
-Framing (Yarik's review, con/talks#39): the whole effort, not only mechababs; STAMPED and reuse applied to the effort itself (modular components, contributions flowing upstream, not another silo). This draft covers all ten of his topics first and trims later. The abstract claims only what is done by the deadline; the poster shows what lands by June.
+Framing (Yarik's review, con/talks#39): the whole effort, not only mechababs. Spine: consensus / components / derivatives (people → parts → product), with STAMPED and reuse woven through. Covers all ten of his topics first; trims later. The abstract claims only what is done by the deadline; the poster shows what lands by June.
 
 ## Title
 
-Scaling Reproducible Preprocessing of OpenNeuro
+Scaling Reproducible Preprocessing of OpenNeuro MRI Datasets
 
 ## Authors
 
@@ -18,49 +18,48 @@ Presenting author Austin Macdonald
 
 OpenNeuro hosts 1,969 public datasets (December 2026),^1 and for its MRI datasets several groups already produce derivatives, each with its own tools, options and way of recording provenance.
 A researcher combining derivatives across producers has to reconcile those differences dataset by dataset.
-In collaboration with the OpenNeuro community, we set out to agree on shared options and scale preprocessing archive-wide, building the effort itself to the STAMPED principles:^2 Self-contained, Tracked, Actionable, Modular, Portable, Ephemeral and Distributable.
-Rather than another ad-hoc silo, it is assembled from modular, reusable components, and what we fix flows back to the projects we build on.
+In collaboration with the OpenNeuro community, we set out to find a generally useful set of options for producing preprocessing derivatives archive-wide, while following the guidelines of the STAMPED principles:^2 Self-contained, Tracked, Actionable, Modular, Portable, Ephemeral and Distributable.
+Our pipeline is assembled from modular, reusable components, and actively improves the upstream projects we build on.
 
 ## Methods
 
-**Agreeing on options.** The options for each BIDS App (MRIQC, fMRIPrep, FreeSurfer 8) were determined as a community effort, in open discussion among OpenNeuro derivative producers.
-The hardest question was size: fMRIPrep's processing levels (minimal, resampling, full) trade stored outputs against recomputation, and the community settled on a staged sweep, FreeSurfer 8 first, then fMRIPrep.
+**Consensus.** The options for each BIDS App (MRIQC, fMRIPrep, FreeSurfer 8) were determined as a community effort, in open discussion among OpenNeuro derivative producers, which also settled on a staged sweep: FreeSurfer 8 first, then fMRIPrep.
 
-**Organization.** Each OpenNeuro dataset is wrapped in a BIDS study (`DatasetType: "study"`, BIDS 1.10.1): the raw dataset sits under `sourcedata/`, and each derivative is a DataLad^3 dataset under `derivatives/`.
+**Components.** Each part below is usable on its own, and fixes found while using it go to its upstream project rather than staying local.
+
+*Layout.* The raw data and each derivative are kept as separate DataLad^3 datasets, bundled together in a BIDS study (`DatasetType: "study"`, added in BIDS 1.10.1).
 The studies are members of one superstudy, OpenNeuroStudies, which links raw data to its derivatives across the archive.
 
-**Execution.** BABS^4 runs one containerized BIDS App over one dataset on an HPC cluster, as one parallel job per subject or session, following the FAIRly big pattern:^5 each job clones its inputs into throwaway scratch, runs the container, and records the run with `datalad run` inside the derivative.
+*Execution.* BABS^4 runs one containerized BIDS App over one dataset on an HPC cluster, as one parallel job per subject or session, following the FAIRly big pattern:^5 each job runs in an ephemeral environment, executing the app's container inside a `datalad run`, which records machine-actionable provenance in the derivative's commit history.
 
-**Orchestration.** mechababs began as an assistant for running BABS over many datasets and grew into a campaign orchestrator: a BIDS App pipeline × a cluster configuration × many studies.
+*Orchestration.* mechababs began as an assistant for running BABS over many datasets and grew into an orchestrator of "campaigns": a BIDS App pipeline × a cluster configuration × many studies.
 A pipeline is a set of configurations, one per BIDS App and its options; a stage may depend on another, whose derivative BABS feeds it as input.
 Site-specific settings are kept in the cluster configuration, so that a pipeline can move between clusters.
 The campaign, including a lock file that pins the orchestration environment, is committed inside the study.
 A level-triggered reconciler advances each dataset × app pair through initialize, submit and merge, so an interrupted campaign resumes where it stands, and a failure stops only its own dataset, which can be repaired and rerun.
 
-**Components.** Container images come from ReproNim/containers, a versioned DataLad collection of BIDS Apps, which we tuned and updated for this work.
+*Tooling.* Container images come from ReproNim/containers, a versioned DataLad collection of BIDS Apps, which we tuned and updated for this work; the exact container version is recorded automatically in the `datalad run` provenance.
 con-duct wraps every job, recording its command, exit status, and memory and CPU use over time, so users, and later reproducers, can size resource requests.
 reproseed pins CPU-dependent numerical behavior, a step toward byte-identical results across machines.
 
 ## Results
 
-Every pipeline stage yields a self-contained derivative, designed to carry its full provenance and be re-executable (Figure 2).
+**Derivatives.** Every pipeline stage yields a self-contained derivative, designed to carry its full provenance and be re-executable (Figure 2).
 Each derivative carries the `datalad run` record, container, composed configuration and con-duct record of every job; the study carries the campaign and a `datalad run` record of each initialize and merge (Figure 1).
 In STAMPED terms the study is Self-contained, Tracked by git and git-annex, Actionable through its run records, Modular (one derivative per app and dataset), Portable across clusters (a reproducer supplies only their own FreeSurfer license), Ephemeral in execution, and Distributable from DataLad repositories.
 
-mechababs has run end to end on multiple clusters, and has run three BIDS Apps on real data.
+**Sweeps.** mechababs has run end to end on multiple clusters, and has run three BIDS Apps on real data.
 A four-stage pipeline (MRIQC, then fMRIPrep anatomical, minimal and full) completed end to end on one dataset.
 Breadth sweeps ran fMRIPrep `--level full` on one subject from each of 27 chosen OpenNeuro datasets (25 merged) and FreeSurfer 8 on one subject or session from each of 31 (27 merged), each failure traced to a cause and reported upstream.
 
-Size is the open constraint: the 25 single-subject fMRIPrep `full` derivatives total 478 GiB (median 18 GiB per subject), 78% of it template-space BOLD.
-In a first test (one run), fMRIPrep regenerated that template-space BOLD byte-identically from the run's own recorded configuration, so it may not need to be stored; bit-identical re-execution in general is not yet established.
-
-Fixes and features found along the way went upstream, to BABS, DataLad, ReproNim/containers, the FreeSurfer BIDS App, fMRIPrep and OpenNeuro, rather than staying local.
+**Size, the open problem.** The 25 single-subject fMRIPrep `full` derivatives total 478 GiB (median 18 GiB per subject), 78% of it template-space BOLD, so the community is weighing what to store and what to regenerate on demand.
+In a first test (one run), fMRIPrep regenerated that template-space BOLD byte-identically from the run's own recorded configuration; bit-identical re-execution in general is not yet established.
 
 ## Conclusions
 
-Scaling preprocessing across an archive is less a compute problem than one of agreement and bookkeeping.
-Building the effort from modular components, each useful on its own and improved upstream, lets each evolve independently and keeps every derivative traceable to the command, container and options that produced it.
-The sweeps now continue as FreeSurfer 8 → fMRIPrep over whole datasets.
+Scaling preprocessing across an archive takes collaboration and consensus building, and structuring outputs for transparent provenance and reproducibility, before it takes compute.
+Holding the whole effort to STAMPED, and building it from reusable components improved upstream, keeps every derivative traceable to the command, container and options that produced it.
+Next is scaling up the compute: FreeSurfer 8 → fMRIPrep over whole datasets.
 
 ## Figures
 
