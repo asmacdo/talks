@@ -7,7 +7,7 @@ Framing: a software demonstration ("the software itself may be the result"), wit
 
 ## Title
 
-mechababs: Reproducible Pipelines of Any BIDS Apps Across Many BIDS Studies
+mechababs: Reproducible Pipelines of Arbitrary BIDS Apps at Scale
 
 ## Authors
 
@@ -18,24 +18,23 @@ Presenting author Austin Macdonald
 
 OpenNeuro hosts 1,969 public datasets (December 2026),^1 and for its MRI datasets several groups already produce derivatives, each with its own tools, options and way of recording provenance.
 A researcher combining derivatives across producers has to reconcile those differences dataset by dataset.
-In collaboration with OpenNeuro derivative producers, we set out to agree on shared options and run them archive-wide, as pipelines of whichever BIDS Apps a derivative needs, producing research objects that are consistent across the archive and meet the STAMPED principles:^2 Self-contained, Tracked, Actionable, Modular, Portable, Ephemeral and Distributable.
+In collaboration with the OpenNeuro community, we set out to agree on shared options and run them archive-wide, as pipelines of whichever BIDS Apps a derivative needs, producing research objects that are consistent across the archive and follow the STAMPED principles:^2 Self-contained, Tracked, Actionable, Modular, Portable, Ephemeral and Distributable.
 
 ## Methods
 
-**Layout: the BIDS study.** Each OpenNeuro dataset is wrapped in a BIDS study (`DatasetType: "study"`, BIDS 1.10.1): the raw dataset sits under `sourcedata/`, and each derivative is a DataLad^3 dataset under `derivatives/`, created in its final home and never moved.
-The studies are members of one superstudy, OpenNeuroStudies.
+**Layout: the BIDS study.** Each OpenNeuro dataset is wrapped in a BIDS study (`DatasetType: "study"`, BIDS 1.10.1): the raw dataset sits under `sourcedata/`, and each derivative is a DataLad^3 dataset under `derivatives/`.
 
-**Decisions.** The agreed options for each app are recorded with their rationale in a public opinions repository.
+**Decisions.** The agreed options for each app are recorded with their rationale in a public opinions repository (github.com/OpenNeuroDerivatives/fmriprepDerivatives).
 
 **Execution.** BABS^4 runs one containerized BIDS App over one dataset on an HPC cluster, as one parallel job per subject or session, following the FAIRly big pattern:^5 each job clones its inputs into throwaway scratch, runs the container, and records the run with `datalad run` inside the derivative.
 
-**Pipelines.** mechababs, which we developed on top of BABS, runs a campaign: app configurations × a cluster configuration × many studies.
-An app configuration names any containerized BIDS App and its options; a pipeline is a set of them, where a stage declares the stage it depends on and BABS feeds it the producer's derivative as input.
-The same pipeline moves to another cluster by swapping the cluster configuration.
+**Pipelines.** mechababs, which we developed on top of BABS, runs a campaign: a BIDS App pipeline × a cluster configuration × many studies.
+A pipeline is a set of configurations, one per containerized BIDS App and its options; a stage may depend on another, whose derivative BABS feeds it as input.
+Site-specific settings are kept in the cluster configuration, so that a pipeline can move between clusters.
 The campaign, including a lock file that pins the orchestration environment, is committed inside the study.
-A level-triggered reconciler advances each dataset × app pair one step per pass (initialize, submit, merge), so an interrupted campaign resumes where it stands and a failure stops only its own pair.
+A level-triggered reconciler advances each dataset × app pair across the various steps (initialize, submit, merge), so an interrupted campaign resumes where it stands, and a failure stops only its own dataset, which can be repaired and rerun.
 
-**Records.** con-duct wraps every job, recording its command, exit status, and memory and CPU use over time.
+**Records.** con-duct wraps every job, recording its command, exit status, and memory and CPU use over time, so users, and later reproducers, can size resource requests.
 
 ## Results
 
@@ -45,7 +44,7 @@ In STAMPED terms the study is Self-contained, Tracked by git and git-annex, Acti
 
 As evidence, mechababs has run end to end on multiple clusters, and has run three BIDS Apps on real data (MRIQC, fMRIPrep, FreeSurfer 8).
 A four-stage pipeline (MRIQC, then fMRIPrep anatomical, minimal and full) completed end to end on one dataset.
-Breadth sweeps on the Unity cluster ran fMRIPrep `--level full` on one subject from each of 27 OpenNeuro datasets (25 merged) and FreeSurfer 8 on one subject or session from each of 31 (27 merged), each failure traced to a cause and reported upstream.
+Breadth sweeps on the Unity cluster ran fMRIPrep `--level full` on one subject from each of 27 chosen OpenNeuro datasets (25 merged) and FreeSurfer 8 on one subject or session from each of 31 (27 merged), each failure traced to a cause and reported upstream.
 The jobs' own records give FreeSurfer 8 a median of about 1.5 h on 2 CPUs and about 1.9 GB of output per job.
 
 ## Conclusions
@@ -60,7 +59,7 @@ All software and configurations are open source.
 Current plan (two figures, both file trees):
 
 **Figure 1 (proposed): layout and the two record homes.**
-Caption: A superstudy holds BIDS studies; each study holds raw data, derivatives (DataLad datasets) and the campaign. mechababs records orchestration (initialize, merge) in the study; BABS records each containerized job inside the derivative.
+Caption: A BIDS study holds raw data, derivatives (DataLad datasets) and the campaign. mechababs records orchestration (initialize, merge) in the study; BABS records each containerized job inside the derivative.
 
 **Figure 2 (proposed): anatomy of a derivative.**
 Caption: One FreeSurfer 8 output traced through its job's run record to the command, container, configuration and lock that produced it.
@@ -79,7 +78,7 @@ Numbered in order of first citation, as AMA requires.
 
 ## Open for co-authors
 
-- Length: 653 words, 3 over; trim after Yarik's read on direction.
+- Length: 648 of 650 by `wc`; the form's own counter may differ, so trim after Yarik's read on direction.
 - OpenNeuro count "1,969 public datasets" is from the https://openneuro.org front page, read December 2026.
 
 - Title: angle is "pipelines of any BIDS Apps" (Austin 2026-12-09); fMRIPrep and FreeSurfer named in the text, never as references.
