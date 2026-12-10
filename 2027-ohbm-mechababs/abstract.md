@@ -78,7 +78,7 @@ Earlier option (Austin 2026-12-10), likely superseded by Yarik's Figure 1: merge
 Numbered in order of first citation, as AMA requires.
 
 1. Markiewicz CJ, et al. The OpenNeuro resource for sharing of neuroscience data. eLife. 2021;10:e71774. doi:10.7554/eLife.71774
-2. Macdonald A, Baker CC, To I, Lee JA, Halchenko YO. STAMPED principles for reproducible research objects. [preprint; fill in server and year] (Yarik: a preprint is fine for now.)
+2. Macdonald A, Baker CC, To I, Halchenko YO. STAMPED principles for reproducible research objects. MetaArXiv. Preprint posted online May 26, 2026. doi:10.31222/osf.io/f3h82_v1
 3. Halchenko YO, et al. DataLad: distributed system for joint management of code, data, and their relationship. J Open Source Softw. 2021;6(63):3262. doi:10.21105/joss.03262
 4. Zhao C, et al. BABS: BIDS App Bootstrap. Imaging Neurosci. 2024. doi:10.1162/imag_a_00074 [verify]
 5. Wagner AS, et al. FAIRly big: a framework for computationally reproducible processing of large-scale data. Sci Data. 2022;9:80. doi:10.1038/s41597-022-01163-2
