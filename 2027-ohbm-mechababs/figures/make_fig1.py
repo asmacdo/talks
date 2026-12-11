@@ -134,7 +134,7 @@ def part_b(logo_dir, top):
     # mechababs: a grid of BABS runs, one per study x pipeline stage
     mx, my, mw, mh = 400, top + 100, 600, 380
     p.append(f'<rect x="{mx}" y="{my}" width="{mw}" height="{mh}" rx="12" fill="#f2f2f2" stroke="#4d4d4d" stroke-width="2.5"/>')
-    stages = ["FreeSurfer 8", "fMRIPrep"]
+    stages = ["MRIQC", "fMRIPrep"]
     for c, st in enumerate(stages):
         p.append(text(mx + 170 + c * 260, my + 38, st, size=20, family=NOTEF, style="italic"))
         for r in range(3):
