@@ -22,7 +22,7 @@ NOTEF = "'Latin Modern Sans', 'Droid Sans', sans-serif"
 
 ROW, FS, INDENT = 29, 19, 24
 
-# (indent, text, kind) kind: plain | sub (subdataset) | ours (the derivative we add) | dim
+# (indent, text, kind) kind: plain | sub (subdataset) | ours (the derivative we add) | linked (connector source, not a subdataset) | dim
 STUDY = [
     (0, "study-ds000001/", "plain"),
     (1, "dataset_description.json", "plain"),
@@ -44,7 +44,7 @@ DERIV = [
     (1, "code/", "plain"),
     (1, "containers/", "sub"),
     (1, "sourcedata/raw/", "sub"),
-    (1, "logs/sub-01/", "plain"),
+    (1, "logs/sub-01/", "linked"),
     (2, "…_usage.jsonl\u00a0\u00a0\u00a0…_info.json", "plain"),
 ]
 STUDY_NOTES = [
@@ -100,10 +100,11 @@ def panel(x, y, w, title, rows, notes, glyph):
     anchors = {}
     for ind, text, kind in rows:
         tx = x + 16 + ind * INDENT
-        if kind in ("sub", "ours"):
-            fill = CONNECT if kind == "ours" else BAND
+        if kind in ("sub", "ours", "linked"):
+            fill = BAND if kind == "sub" else CONNECT
             out.append(f'<rect x="{tx-6}" y="{ty-21}" width="{x+w-tx-6}" height="{ROW-3}" fill="{fill}"/>')
-            out.append(sub_icon(x + w - 34, ty - 20))
+            if kind != "linked":
+                out.append(sub_icon(x + w - 34, ty - 20))
         out.append(f'<text x="{tx}" y="{ty}" font-family="{MONO}" font-size="{FS}" fill="#000000">{escape(text)}</text>')
         anchors[text] = (tx, ty)
         ty += ROW
