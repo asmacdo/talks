@@ -42,7 +42,7 @@ mechababs applies the same principles one level up: each orchestration step is r
 
 **Records: con-duct.** con-duct wraps every job, recording its command, exit status, and memory and CPU use over time, so users, and later reproducers, can size resource requests.
 
-**Numerics: reproseed.** reproseed pins CPU-dependent numerical behavior, a step toward byte-identical results across machines.
+**Determinism: reproseed.** reproseed pins CPU-dependent numerical behavior, a step toward byte-identical results across machines.
 
 ## Results
 
