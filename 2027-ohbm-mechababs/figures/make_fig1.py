@@ -81,6 +81,7 @@ def down_arrow(x, y1, y2):
 
 def part_a(logo_dir, top):
     p = part_label(20, top, "A", "BABS: one dataset × one app")
+    p.append(logo(logo_dir, "babs_logo.svg", 432, top - 6, 58, 58))
     p.append(text(W - 20, top + 33, "github.com/PennLINC/babs", size=20, anchor="end", family=MONO))
     mid = top + 250
     # input
