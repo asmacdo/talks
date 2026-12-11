@@ -5,9 +5,9 @@ A: a source dataset is cloned with DataLad into one ephemeral job per subject
 or session, where the app's container (ReproNim/containers) runs inside
 datalad run, wrapped by con-duct; the jobs merge into one derivative.
 B: mechababs takes many studies from OpenNeuro and one pipeline of app configs
-agreed by consensus, runs a BABS run (A) per study x stage, each later stage
-waiting on its producer, and yields groups of derivatives comparable across
-studies, to go back to OpenNeuro (dashed: not yet published).
+agreed by consensus, runs a BABS run (A) per study x stage (MRIQC alone,
+fMRIPrep waiting on FreeSurfer 8), and adds the derivatives to each study,
+comparable across studies, to go back to OpenNeuro (dashed: not yet published).
 Shares the dataset glyph and palette with make_fig2.py.
 
 Usage: make_fig1.py OUT.svg LOGO_DIR
@@ -135,29 +135,38 @@ def part_b(logo_dir, top):
     # mechababs: a grid of BABS runs, one per study x pipeline stage
     mx, my, mw, mh = 400, top + 100, 600, 380
     p.append(f'<rect x="{mx}" y="{my}" width="{mw}" height="{mh}" rx="12" fill="#f2f2f2" stroke="#4d4d4d" stroke-width="2.5"/>')
-    stages = ["MRIQC", "fMRIPrep"]
+    stages = ["MRIQC", "FreeSurfer 8", "fMRIPrep"]
+    bw, xs = 160, [mx + 24, mx + 222, mx + 416]
     for c, st in enumerate(stages):
-        p.append(text(mx + 170 + c * 260, my + 38, st, size=20, family=NOTEF, style="italic"))
+        p.append(text(xs[c] + bw / 2, my + 38, st, size=20, family=NOTEF, style="italic"))
         for r in range(3):
-            x, y = mx + 60 + c * 260, my + 58 + r * 100
-            p.append(f'<rect x="{x}" y="{y}" width="220" height="74" rx="8" fill="{PANEL}" stroke="{DARK}" stroke-width="2"/>')
-            p.append(f'<rect x="{x}" y="{y}" width="50" height="74" rx="8" fill="{DARK}"/>')
-            p.append(text(x + 25, y + 46, "A", size=26, fill="#ffffff"))
-            p.append(text(x + 135, y + 45, "BABS run", size=19))
+            x, y = xs[c], my + 58 + r * 100
+            p.append(f'<rect x="{x}" y="{y}" width="{bw}" height="74" rx="8" fill="{PANEL}" stroke="{DARK}" stroke-width="2"/>')
+            p.append(f'<rect x="{x}" y="{y}" width="42" height="74" rx="8" fill="{DARK}"/>')
+            p.append(text(x + 21, y + 46, "A", size=24, fill="#ffffff"))
+            p.append(text(x + 42 + (bw - 42) / 2, y + 45, "BABS run", size=18))
+    # only FreeSurfer 8 -> fMRIPrep is a dependency; MRIQC stands alone
+    a0, a1 = xs[1] + bw + 4, xs[2] - 4
     for r in range(3):
         y = my + 58 + r * 100 + 37
-        p.append(f'<line x1="{mx+282}" y1="{y}" x2="{mx+306}" y2="{y}" stroke="{DARK}" stroke-width="4"/>')
-        p.append(f'<path d="M{mx+320},{y} L{mx+304},{y-9} L{mx+304},{y+9} Z" fill="{DARK}"/>')
-    p.append(text(mx + mw / 2, my + mh - 14, "each later stage waits on its producer", size=16, family=NOTEF, style="italic"))
+        p.append(f'<line x1="{a0}" y1="{y}" x2="{a1-14}" y2="{y}" stroke="{DARK}" stroke-width="4"/>')
+        p.append(f'<path d="M{a1},{y} L{a1-16},{y-9} L{a1-16},{y+9} Z" fill="{DARK}"/>')
+    p.append(text(mx + mw / 2, my + mh - 14, "fMRIPrep waits on FreeSurfer 8; MRIQC stands alone", size=16, family=NOTEF, style="italic"))
     p += arrow(mx + mw, top + 270, 1125, "")
-    # comparable groups of derivatives out, one group per stage
-    for c, st in enumerate(stages):
-        gx = 1140 + c * 130
-        p.append(f'<rect x="{gx-8}" y="{top+104}" width="116" height="350" rx="10" fill="none" stroke="#999999" stroke-width="2"/>')
-        p.append(text(gx + 50, top + 130, st, size=16, family=NOTEF, style="italic"))
-        for r in range(3):
-            p.append(stack_icon(gx + 15, top + 150 + r * 95, "", w=70))
-    p.append(text(1260, top + 486, "comparable across studies", size=19, family=NOTEF, style="italic"))
+    # the same studies out, each now holding its derivatives, one column per stage
+    sx, sw = 1122, 270
+    short = {"FreeSurfer 8": "FS 8"}
+    cols = [("raw", sx + 12)] + [(short.get(st, st), sx + 84 + i * 62) for i, st in enumerate(stages)]
+    for name, cx_ in cols:
+        p.append(text(cx_ + 25, top + 124, name, size=15, family=NOTEF, style="italic"))
+    for r, sid in enumerate(studies):
+        y = top + 136 + r * 110
+        p.append(f'<rect x="{sx}" y="{y}" width="{sw}" height="92" rx="10" fill="#ffffff" stroke="{DARK}" stroke-width="2"/>')
+        p.append(text(sx + 12, y + 22, f"study-{sid}", size=15, anchor="start", family=NOTEF))
+        p.append(f'<rect x="{sx+76}" y="{y+30}" width="{sw-84}" height="56" rx="8" fill="{CONNECT}"/>')
+        for _, cx_ in cols:
+            p.append(stack_icon(cx_, y + 42, "", w=50))
+    p.append(text(sx + sw / 2, top + 486, "derivatives land in each study", size=19, family=NOTEF, style="italic"))
     # OpenNeuro: where the sources come from and the derivatives go back to
     ox, oy, ow, oh = 590, top + 520, 220, 64
     p.append(f'<rect x="{ox}" y="{oy}" width="{ow}" height="{oh}" rx="8" fill="{DARK}"/>')
