@@ -29,18 +29,20 @@ Our pipeline is assembled from modular, reusable components, and actively improv
 
 **Components.** Each component is responsible for its own scope; rather than building one monolith, we improved existing projects and built only the missing orchestration layer.
 
-*Layout.* The raw data and each derivative are kept as separate DataLad^3 datasets, bundled together in a BIDS study (`DatasetType: "study"`, added in BIDS 1.10.1).
+**Layout: BIDS study.** The raw data and each derivative are kept as separate DataLad^3 datasets, bundled together in a BIDS study (`DatasetType: "study"`, added in BIDS 1.10.1).
 The studies are members of one superstudy, OpenNeuroStudies, which links raw data to its derivatives across the archive.
 
-*Execution.* BABS^4 runs one containerized BIDS App over one dataset on an HPC cluster, as parallel jobs, one per subject or session, following the FAIRly big pattern:^5 each job runs in an ephemeral environment, executing the app's container inside a `datalad run`, which records machine-actionable provenance of all components and the exact actions taken in the derivative's commit history (Figure 1A).
+**Execution: BABS.** BABS^4 runs one containerized BIDS App over one dataset on an HPC cluster, as parallel jobs, one per subject or session, following the FAIRly big pattern:^5 each job runs in an ephemeral environment, executing the app's container inside a `datalad run`, which records machine-actionable provenance of all components and the exact actions taken in the derivative's commit history (Figure 1A).
 
-*Orchestration.* mechababs runs BABS across many studies as a campaign: a pipeline of BIDS App configurations × a cluster configuration × many studies (Figure 1B).
+**Orchestration: mechababs.** mechababs runs BABS across many studies as a campaign: a pipeline of BIDS App configurations × a cluster configuration × many studies (Figure 1B).
 A stage may depend on another, whose derivative BABS feeds it as input, and site-specific settings stay in the cluster configuration, so that a pipeline can move between clusters.
 mechababs applies the same principles one level up: each orchestration step is recorded with `datalad run` in the study, together with its configurations and pinned software environment, and an interrupted campaign resumes where it stands.
 
-*Tooling.* Container images come from ReproNim/containers, a versioned DataLad collection of BIDS Apps, which we tuned and updated for this work; the exact container version is recorded automatically in the `datalad run` provenance.
-con-duct wraps every job, recording its command, exit status, and memory and CPU use over time, so users, and later reproducers, can size resource requests.
-reproseed pins CPU-dependent numerical behavior, a step toward byte-identical results across machines.
+**Containers: ReproNim/containers.** Container images come from ReproNim/containers, a versioned DataLad collection of BIDS Apps, which we tuned and updated for this work; the exact container version is recorded automatically in the `datalad run` provenance.
+
+**Records: con-duct.** con-duct wraps every job, recording its command, exit status, and memory and CPU use over time, so users, and later reproducers, can size resource requests.
+
+**Numerics: reproseed.** reproseed pins CPU-dependent numerical behavior, a step toward byte-identical results across machines.
 
 ## Results
 
