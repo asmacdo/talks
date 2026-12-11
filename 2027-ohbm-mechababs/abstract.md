@@ -18,10 +18,12 @@ Presenting author Austin Macdonald
 
 OpenNeuro hosts 1,969 public datasets (December 2026),^1 and for its MRI datasets several groups already produce derivatives, each with its own tools, options and way of recording provenance.
 A researcher combining derivatives across producers has to reconcile those differences dataset by dataset.
-In collaboration with the OpenNeuro community, we set out to find a generally useful set of options for producing preprocessing derivatives archive-wide, while following the guidelines of the STAMPED principles:^2 Self-contained, Tracked, Actionable, Modular, Portable, Ephemeral and Distributable.
+In collaboration with the OpenNeuro community, we set out to find a generally useful set of options for producing preprocessing derivatives archive-wide, following the STAMPED principles.^2
 Our pipeline is assembled from modular, reusable components, and actively improves the upstream projects we build on.
 
 ## Methods
+
+**Principles.** We treat STAMPED as guidelines, not a standard, and apply them at every level of the work: each job, each derivative and each study records how it was made in the same way (Figures 1 and 2).
 
 **Consensus.** The options for each BIDS App (MRIQC, fMRIPrep, FreeSurfer 8) were determined as a community effort, in open discussion among OpenNeuro derivative producers.
 
