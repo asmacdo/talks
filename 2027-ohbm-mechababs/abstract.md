@@ -48,14 +48,13 @@ Each derivative carries the `datalad run` record, container, composed configurat
 In STAMPED terms the study is Self-contained, Tracked by git and git-annex, Actionable through its run records, Modular (one derivative per app and dataset), Portable across clusters (a reproducer supplies only their own FreeSurfer license), Ephemeral in execution, and Distributable from DataLad repositories.
 
 **In practice.** We have run the pipeline on real OpenNeuro data, on multiple clusters, with three BIDS Apps.
-A four-stage pipeline (MRIQC, then fMRIPrep anatomical, minimal and full) completed end to end on one dataset.
-To test breadth, we ran fMRIPrep `--level full` on one subject from each of 27 OpenNeuro datasets (25 merged) and FreeSurfer 8 on one subject or session from each of 31 (27 merged); each failure was traced to a cause and reported upstream.
+On a sample of 27 OpenNeuro datasets, we ran the full pipeline for at least one subject of each (25 completed successfully), and completed partial pipelines over the whole dataset for some of them.
+Each failure was traced to a cause and reported upstream.
 
 ## Conclusions
 
 Scaling preprocessing across an archive takes collaboration and consensus building, and structuring outputs for transparent provenance and reproducibility, before it takes compute.
 Following the STAMPED guidelines across the whole effort, and building it from reusable components improved upstream, keeps every derivative traceable to the command, container and options that produced it.
-Next is scaling up the compute: FreeSurfer 8 → fMRIPrep over whole datasets.
 
 ## Figures
 
