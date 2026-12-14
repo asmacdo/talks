@@ -78,16 +78,3 @@ Numbered in order of first citation, as AMA requires.
 4. Zhao C, et al. BABS: BIDS App Bootstrap. Imaging Neurosci. 2024. doi:10.1162/imag_a_00074 [verify]
 5. Wagner AS, et al. FAIRly big: a framework for computationally reproducible processing of large-scale data. Sci Data. 2022;9:80. doi:10.1038/s41597-022-01163-2
 
-## Open for co-authors
-
-- Length: well over 650 while all ten topics are in; trim after the next read.
-- OpenNeuro count "1,969 public datasets" is from the https://openneuro.org front page, read December 2026.
-- Size numbers (478 GiB, median 18 GiB, 78% template-space BOLD) are from the c6 records. The one-run byte-identical regeneration test is cut (talking point, not abstract); leaving it out claims nothing.
-- reproseed: confirm the one-line description, and whether "a step toward" is the right strength since our runs do not use it yet.
-- ReproNim/containers "tuned and updated for this work": name what changed, if a co-author asks.
-- Upstream contributions are counted in the tracking doc for the poster, not here.
-- SimBIDS: count it as a fourth BIDS App, and mention the end-to-end tests? Not in the text yet.
-- Re-computability: we claim recorded and re-executable in place only; is a `datalad rerun` demonstrated by the deadline, so Results can say so?
-- References: fMRIPrep dropped to keep FAIRly big and STAMPED within five; it stays named in the text. con-duct, reproseed and ReproNim/containers have no reference slot.
-- FreeSurfer 8 version: the app config is `FreeSurfer-8.2.0`; confirm the container really runs 8.2.0.
-- Categories and keywords: see the planned answers in the tracking doc.
