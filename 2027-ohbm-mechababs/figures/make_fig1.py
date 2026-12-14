@@ -154,19 +154,25 @@ def part_b(logo_dir, top):
         p.append(f'<line x1="{a0}" y1="{y}" x2="{a1-14}" y2="{y}" stroke="{DARK}" stroke-width="4"/>')
         p.append(f'<path d="M{a1},{y} L{a1-16},{y-9} L{a1-16},{y+9} Z" fill="{DARK}"/>')
     p.append(text(mx + mw / 2, my + mh - 14, "fMRIPrep waits on FreeSurfer 8; MRIQC stands alone", size=16, family=NOTEF, style="italic"))
-    p += arrow(mx + mw, top + 270, 1125, "")
-    # the same studies out, each now holding its derivatives, one column per stage
-    sx, sw = 1122, 270
+    p += arrow(mx + mw, top + 270, 1065, "")
+    # the same studies out, each now holding its derivatives, one column per stage;
+    # some studies already hold derivatives from OpenNeuro (unhighlighted, not ours)
+    sx, sw = 1062, 330
     short = {"FreeSurfer 8": "FS 8"}
-    cols = [("raw", sx + 12)] + [(short.get(st, st), sx + 84 + i * 62) for i, st in enumerate(stages)]
-    for name, cx_ in cols:
+    cols = [("raw", sx + 12), ("existing", sx + 74)]
+    ours = [(short.get(st, st), sx + 146 + i * 60) for i, st in enumerate(stages)]
+    for name, cx_ in cols + ours:
         p.append(text(cx_ + 25, top + 124, name, size=15, family=NOTEF, style="italic"))
+    existing = [True, True, False]
     for r, sid in enumerate(studies):
         y = top + 136 + r * 110
         p.append(f'<rect x="{sx}" y="{y}" width="{sw}" height="92" rx="10" fill="#ffffff" stroke="{DARK}" stroke-width="2"/>')
         p.append(text(sx + 12, y + 22, f"study-{sid}", size=15, anchor="start", family=NOTEF))
-        p.append(f'<rect x="{sx+76}" y="{y+30}" width="{sw-84}" height="56" rx="8" fill="{CONNECT}"/>')
-        for _, cx_ in cols:
+        p.append(f'<rect x="{sx+138}" y="{y+30}" width="{sw-146}" height="56" rx="8" fill="{CONNECT}"/>')
+        p.append(stack_icon(cols[0][1], y + 42, "", w=50))
+        if existing[r]:
+            p.append(stack_icon(cols[1][1], y + 42, "", w=50))
+        for _, cx_ in ours:
             p.append(stack_icon(cx_, y + 42, "", w=50))
     p.append(text(sx + sw / 2, top + 486, "derivatives land in each study", size=19, family=NOTEF, style="italic"))
     # OpenNeuro: where the sources come from and the derivatives go back to
@@ -178,7 +184,7 @@ def part_b(logo_dir, top):
         f'fill="none" stroke="{DARK}" stroke-width="6"/>'
     )
     p.append(f'<path d="M80,{top+488} L67,{top+510} L93,{top+510} Z" fill="{DARK}"/>')
-    p.append(text(330, oy + 20, "source datasets", size=19, family=NOTEF, style="italic"))
+    p.append(text(330, oy + 20, "source datasets and their derivatives", size=19, family=NOTEF, style="italic"))
     p.append(
         f'<path d="M1260,{top+500} C1260,{oy+oh/2} {ox+ow+300},{oy+oh/2} {ox+ow+20},{oy+oh/2}" '
         f'fill="none" stroke="{DARK}" stroke-width="6" stroke-dasharray="14 9"/>'
