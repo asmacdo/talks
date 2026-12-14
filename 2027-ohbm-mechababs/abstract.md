@@ -45,7 +45,7 @@ We improved the existing projects upstream and built only the missing orchestrat
 Each derivative carries the `datalad run` record, container, composed configuration and con-duct record of every job; the study carries the campaign and a `datalad run` record of each initialize and merge.
 
 **In practice.** We have run the pipeline on real OpenNeuro data, on multiple clusters, with three BIDS Apps.
-On a sample of 27 OpenNeuro datasets, we ran the full pipeline for at least one subject of each (25 completed successfully), and completed partial pipelines over the whole dataset for some of them.
+On a sample of 28 OpenNeuro datasets, we have run the MRIQC and fMRIPrep pipeline on one subject of each (fMRIPrep `full` completed successfully on 25 of 27), FreeSurfer 8 on one subject of each of 31 (27 completed successfully), and MRIQC and FreeSurfer 8 over whole datasets.
 Each failure was traced to a cause and reported upstream.
 
 ## Conclusions
