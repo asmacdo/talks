@@ -11,7 +11,7 @@ From Consensus to Derivatives: Reproducible Preprocessing of OpenNeuro at Scale
 
 ## Authors
 
-Austin Macdonald, Yaroslav O. Halchenko; further co-authors after Yarik's review.
+Austin Macdonald, Matt Cieslak, Simon Dahan, Felix Hoffstaedter, Christopher J. Markiewicz, Tien T. Tong, Joseph Wexler, Yaroslav O. Halchenko
 Presenting author Austin Macdonald
 
 ## Introduction
