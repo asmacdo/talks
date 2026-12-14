@@ -21,6 +21,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from make_fig2 import CONNECT, DARK, MONO, NOTE, NOTEF, PANEL, SANS, stack_icon  # noqa: E402
 
 W, H = 1400, 1110
+EXISTING = "#cfe2f3"  # derivatives a study already held, from OpenNeuro
 
 
 def logo(logo_dir, name, x, y, w, h):
@@ -156,7 +157,7 @@ def part_b(logo_dir, top):
     p.append(text(mx + mw / 2, my + mh - 14, "fMRIPrep waits on FreeSurfer 8; MRIQC stands alone", size=16, family=NOTEF, style="italic"))
     p += arrow(mx + mw, top + 270, 1065, "")
     # the same studies out, each now holding its derivatives, one column per stage;
-    # some studies already hold derivatives from OpenNeuro (unhighlighted, not ours)
+    # some studies already hold derivatives from OpenNeuro (blue, not ours)
     sx, sw = 1062, 330
     short = {"FreeSurfer 8": "FS 8"}
     cols = [("raw", sx + 12), ("existing", sx + 74)]
@@ -171,6 +172,7 @@ def part_b(logo_dir, top):
         p.append(f'<rect x="{sx+138}" y="{y+30}" width="{sw-146}" height="56" rx="8" fill="{CONNECT}"/>')
         p.append(stack_icon(cols[0][1], y + 42, "", w=50))
         if existing[r]:
+            p.append(f'<rect x="{cols[1][1]-8}" y="{y+30}" width="66" height="56" rx="8" fill="{EXISTING}"/>')
             p.append(stack_icon(cols[1][1], y + 42, "", w=50))
         for _, cx_ in ours:
             p.append(stack_icon(cx_, y + 42, "", w=50))
