@@ -31,20 +31,20 @@ We improved the existing projects upstream and built only the missing orchestrat
 
 - **Layout: BIDS study.** The raw data and each derivative are kept as separate DataLad^3 datasets, bundled together in a BIDS study (`DatasetType: "study"`, added in BIDS 1.10.1).
   The studies are members of one superstudy, OpenNeuroStudies, which links raw data to all of its derivatives across the archive.
-- **Execution: BABS.** BABS^4 runs one BIDS App over one dataset on an HPC cluster as parallel jobs. Following the FAIRly big pattern,^5 each job runs in an ephemeral environment, executing the app's container inside a `datalad run`, which records machine-actionable provenance of all components and the exact actions taken in the derivative's commit history (Figure 1A).
+- **Execution: BABS.** BABS^4 runs one BIDS App over one dataset on an HPC cluster as parallel jobs. Following the FAIRly big pattern,^5 each job runs in an ephemeral environment, executing the app's container inside a `datalad run`, recording the command, inputs and container in the derivative's history (Figure 1A).
 - **Orchestration: mechababs.** mechababs runs BABS across many studies as a campaign: a pipeline of BIDS App configurations × a cluster configuration × many studies (Figure 1B).
   A stage can take another's derivative as input, and site settings live only in the cluster configuration, so a pipeline moves between clusters.
   Each orchestration step is recorded with `datalad run` in the study, with its configuration and pinned environment.
 - **Containers: ReproNim/containers.** Singularity container images come from ReproNim/containers, a versioned DataLad collection; the exact container version is recorded automatically in the `datalad run` provenance.
-- **Records: con-duct.** con-duct wraps every job, recording its command, exit status, and memory and CPU use over time, so users, and later reproducers, can size resource requests.
+- **Records: con-duct.** con-duct wraps every job, recording its command, exit status, and memory and CPU use over time, so others can size resource requests.
 - **Determinism: reproseed.** reproseed pins CPU-dependent numerical behavior, a step toward byte-identical results across machines.
 
 ## Results
 
 **Derivatives.** Every pipeline stage yields a self-contained derivative, designed to carry its full provenance and be re-executable (Figure 2).
-Each derivative carries the `datalad run` record, container, composed configuration and con-duct record of every job; the study carries the campaign and a `datalad run` record of each initialize and merge.
+Each derivative carries the `datalad run` record, container, composed configuration and con-duct record of every job; the study carries the campaign and its `datalad run` records.
 
-**In practice.** We have run the pipeline on real OpenNeuro data, on multiple clusters, with three BIDS Apps.
+**In practice.** We have run the pipeline on real OpenNeuro data, on multiple clusters.
 On a sample of 28 OpenNeuro datasets, we have run the MRIQC and fMRIPrep pipeline on one subject of each (fMRIPrep `full` completed successfully on 25 of 27), FreeSurfer 8 on one subject of each of 31 (27 completed successfully), and MRIQC and FreeSurfer 8 over whole datasets.
 Each failure was traced to a cause and reported upstream.
 
@@ -60,7 +60,7 @@ Next is scaling up to the full pipeline across all OpenNeuro MRI datasets.
 
 ![Figure 1 draft: BABS, one dataset x one app; mechababs, many studies x one pipeline](figures/fig1.png)
 
-Caption: (A) BABS runs one app over one dataset as one ephemeral job per subject or session, each a datalad run of the app's container wrapped by con-duct, merged into one derivative. (B) mechababs runs one BABS run per study × pipeline stage, from one set of agreed app configurations, adding to each study its derivatives, comparable across studies; dashed: not yet published.
+Caption: (A) BABS runs one app over one dataset as one ephemeral job per subject or session, each a datalad run of the app's container wrapped by con-duct, merged into one derivative. (B) mechababs runs one BABS run per study × pipeline stage, from one agreed set of app configurations, adding comparable derivatives to each study; dashed: not yet published.
 
 **Figure 2 (draft): a BIDS study and one derivative it gained.**
 
