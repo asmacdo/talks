@@ -47,12 +47,9 @@ Each component records its part of the provenance, so together they make the stu
 Each derivative carries the `datalad run` record, container, composed configuration and con-duct record of every job; the study carries the campaign and a `datalad run` record of each initialize and merge.
 In STAMPED terms the study is Self-contained, Tracked by git and git-annex, Actionable through its run records, Modular (one derivative per app and dataset), Portable across clusters (a reproducer supplies only their own FreeSurfer license), Ephemeral in execution, and Distributable from DataLad repositories.
 
-**Sweeps.** mechababs has run end to end on multiple clusters, and has run three BIDS Apps on real data.
+**In practice.** We have run the pipeline on real OpenNeuro data, on multiple clusters, with three BIDS Apps.
 A four-stage pipeline (MRIQC, then fMRIPrep anatomical, minimal and full) completed end to end on one dataset.
-Breadth sweeps ran fMRIPrep `--level full` on one subject from each of 27 chosen OpenNeuro datasets (25 merged) and FreeSurfer 8 on one subject or session from each of 31 (27 merged), each failure traced to a cause and reported upstream.
-
-**Size.** The 25 single-subject fMRIPrep `full` derivatives total 478 GiB (median 18 GiB per subject), 78% of it template-space BOLD.
-fMRIPrep's `minimal` and `resampling` levels aim to keep only what cannot easily be regenerated, but do not yet produce everything users need, so we run `full`; improving those levels upstream would let the large outputs be regenerated rather than stored.
+To test breadth, we ran fMRIPrep `--level full` on one subject from each of 27 OpenNeuro datasets (25 merged) and FreeSurfer 8 on one subject or session from each of 31 (27 merged); each failure was traced to a cause and reported upstream.
 
 ## Conclusions
 
