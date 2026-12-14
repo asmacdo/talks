@@ -19,7 +19,6 @@ Presenting author Austin Macdonald
 OpenNeuro hosts 1,969 public datasets (December 2026),^1 and for its MRI datasets several groups already produce derivatives, each with its own tools, options and way of recording provenance.
 A researcher combining derivatives across producers has to reconcile those differences dataset by dataset.
 In collaboration with the OpenNeuro community, we set out to find a generally useful set of options for producing preprocessing derivatives archive-wide, following the STAMPED principles.^2
-Our pipeline is assembled from modular, reusable components, and actively improves the upstream projects we build on.
 
 ## Methods
 
@@ -29,15 +28,14 @@ Our pipeline is assembled from modular, reusable components, and actively improv
 
 **Components.** Rather than one monolith, the pipeline is a stack of independent projects, each responsible for one scope and reusable on its own.
 We improved the existing projects upstream and built only the missing orchestration layer.
-Each component records its part of the provenance, so together they make the study re-executable (Figures 1 and 2).
 
 - **Layout: BIDS study.** The raw data and each derivative are kept as separate DataLad^3 datasets, bundled together in a BIDS study (`DatasetType: "study"`, added in BIDS 1.10.1).
   The studies are members of one superstudy, OpenNeuroStudies, which links raw data to all of its derivatives across the archive.
-- **Execution: BABS.** BABS^4 runs one BIDS App over one dataset on an HPC cluster as parallel jobs. Following the FAIRly big pattern:^5 each job runs in an ephemeral environment, executing the app's container inside a `datalad run`, which records machine-actionable provenance of all components and the exact actions taken in the derivative's commit history (Figure 1A).
+- **Execution: BABS.** BABS^4 runs one BIDS App over one dataset on an HPC cluster as parallel jobs. Following the FAIRly big pattern,^5 each job runs in an ephemeral environment, executing the app's container inside a `datalad run`, which records machine-actionable provenance of all components and the exact actions taken in the derivative's commit history (Figure 1A).
 - **Orchestration: mechababs.** mechababs runs BABS across many studies as a campaign: a pipeline of BIDS App configurations × a cluster configuration × many studies (Figure 1B).
-  Stages may depend on another, whose derivative BABS feeds it as input, and site-specific settings stay in the cluster configuration, so that a pipeline can move between clusters.
-  mechababs applies the same principles one level up: each orchestration step is recorded with `datalad run` in the study, together with configuration and a pinned software environment.
-- **Containers: ReproNim/containers.** Singularity container images come from ReproNim/containers, a versioned DataLad collection, the exact container version is recorded automatically in the `datalad run` provenance.
+  A stage can take another's derivative as input, and site settings live only in the cluster configuration, so a pipeline moves between clusters.
+  Each orchestration step is recorded with `datalad run` in the study, with its configuration and pinned environment.
+- **Containers: ReproNim/containers.** Singularity container images come from ReproNim/containers, a versioned DataLad collection; the exact container version is recorded automatically in the `datalad run` provenance.
 - **Records: con-duct.** con-duct wraps every job, recording its command, exit status, and memory and CPU use over time, so users, and later reproducers, can size resource requests.
 - **Determinism: reproseed.** reproseed pins CPU-dependent numerical behavior, a step toward byte-identical results across machines.
 
@@ -45,7 +43,6 @@ Each component records its part of the provenance, so together they make the stu
 
 **Derivatives.** Every pipeline stage yields a self-contained derivative, designed to carry its full provenance and be re-executable (Figure 2).
 Each derivative carries the `datalad run` record, container, composed configuration and con-duct record of every job; the study carries the campaign and a `datalad run` record of each initialize and merge.
-In STAMPED terms the study is Self-contained, Tracked by git and git-annex, Actionable through its run records, Modular (one derivative per app and dataset), Portable across clusters (a reproducer supplies only their own FreeSurfer license), Ephemeral in execution, and Distributable from DataLad repositories.
 
 **In practice.** We have run the pipeline on real OpenNeuro data, on multiple clusters, with three BIDS Apps.
 On a sample of 27 OpenNeuro datasets, we ran the full pipeline for at least one subject of each (25 completed successfully), and completed partial pipelines over the whole dataset for some of them.
