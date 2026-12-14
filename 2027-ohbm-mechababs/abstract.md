@@ -55,6 +55,7 @@ Each failure was traced to a cause and reported upstream.
 
 Scaling preprocessing across an archive takes collaboration and consensus building, and structuring outputs for transparent provenance and reproducibility, before it takes compute.
 Following the STAMPED guidelines across the whole effort, and building it from reusable components improved upstream, keeps every derivative traceable to the command, container and options that produced it.
+Next is scaling up to the full pipeline across all OpenNeuro MRI datasets.
 
 ## Figures
 
