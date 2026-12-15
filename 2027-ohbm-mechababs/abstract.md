@@ -1,0 +1,80 @@
+# OHBM 2027 abstract (strawman)
+
+Deadline Monday 2026-12-14, 11:59 pm EST.
+Limits: the four sections plus figure captions total at most 650 words; title up to 150 characters, plain text, title case; up to 2 figures; up to 5 references, AMA style.
+Count: the body is `awk '/^## Introduction/{f=1;next} /^## Figures/{f=0} f && !/^## /' abstract.md | wc -w`, plus the caption lines (`grep '^Caption' abstract.md | sed 's/^Caption: //' | wc -w`).
+Framing (Yarik's review, con/talks#39): the whole effort, not only mechababs. Spine: consensus / components / derivatives (people → parts → product), with STAMPED and reuse woven through. Covers all ten of his topics first; trims later. The abstract claims only what is done by the deadline; the poster shows what lands by June.
+
+## Title
+
+From Consensus to Derivatives: Reproducible Preprocessing of OpenNeuro at Scale
+
+## Authors
+
+Austin Macdonald, Matt Cieslak, Simon Dahan, Felix Hoffstaedter, Christopher J. Markiewicz, Tien T. Tong, Joseph Wexler, Yaroslav O. Halchenko
+Presenting author Austin Macdonald
+
+## Introduction
+
+OpenNeuro hosts 1,969 public datasets (December 2026),^1 and for its MRI datasets several groups already produce derivatives, each with its own tools, options and way of recording provenance.
+A researcher combining derivatives across producers has to reconcile those differences dataset by dataset.
+In collaboration with the OpenNeuro community, we set out to find a generally useful set of options for producing preprocessing derivatives archive-wide, following the STAMPED principles.^2
+
+## Methods
+
+**Principles.** We treat STAMPED as guidelines, not a standard, and apply them at every level of the work: each job, each derivative and each study records how it was made in the same way (Figures 1 and 2).
+
+**Consensus.** The options for each BIDS App (MRIQC, fMRIPrep, FreeSurfer 8) were determined as a community effort, in open discussion among OpenNeuro derivative producers.
+
+**Components.** Rather than one monolith, the pipeline is a stack of independent projects, each responsible for one scope and reusable on its own.
+We improved the existing projects upstream and built only the missing orchestration layer.
+
+- **Layout: BIDS study.** The raw data and each derivative are kept as separate DataLad^3 datasets, bundled together in a BIDS study (`DatasetType: "study"`, added in BIDS 1.10.1).
+  The studies are members of one superstudy, OpenNeuroStudies, which links raw data to all of its derivatives across the archive.
+- **Execution: BABS.** BABS^4 runs one BIDS App over one dataset on an HPC cluster as parallel jobs. Following the FAIRly big pattern,^5 each job runs in an ephemeral environment, executing the app's container inside a `datalad run`, recording the command, inputs and container in the derivative's history (Figure 1A).
+- **Orchestration: mechababs.** mechababs runs BABS across many studies as a campaign: a pipeline of BIDS App configurations × a cluster configuration × many studies (Figure 1B).
+  A stage can take another's derivative as input, and site settings live only in the cluster configuration, so a pipeline moves between clusters.
+  Each orchestration step is recorded with `datalad run` in the study, with its configuration and pinned environment.
+- **Containers: ReproNim/containers.** Singularity container images come from ReproNim/containers, a versioned DataLad collection; the exact container version is recorded automatically in the `datalad run` provenance.
+- **Records: con-duct.** con-duct wraps every job, recording its command, exit status, and memory and CPU use over time, so others can size resource requests.
+- **Determinism: reproseed.** reproseed pins CPU-dependent numerical behavior, a step toward byte-identical results across machines.
+
+## Results
+
+**Derivatives.** Every pipeline stage yields a self-contained derivative, designed to carry its full provenance and be re-executable (Figure 2).
+Each derivative carries the `datalad run` record, container, composed configuration and con-duct record of every job; the study carries the campaign and its `datalad run` records.
+
+**In practice.** We have run the pipeline on real OpenNeuro data, on multiple clusters.
+On a sample of 28 OpenNeuro datasets, we have run the MRIQC and fMRIPrep pipeline on one subject of each (fMRIPrep `full` completed successfully on 25), FreeSurfer 8 on one subject of each of 31 (27 completed successfully), and MRIQC and FreeSurfer 8 over whole datasets.
+Each failure was traced to a cause and reported upstream.
+
+## Conclusions
+
+Scaling preprocessing across an archive takes collaboration and consensus building, and structuring outputs for transparent provenance and reproducibility, before it takes compute.
+Following the STAMPED guidelines across the whole effort, and building it from reusable components improved upstream, keeps every derivative traceable to the command, container and options that produced it.
+Next is scaling up to the full pipeline across all OpenNeuro MRI datasets.
+
+## Figures
+
+**Figure 1 (draft): BABS and mechababs, the nested levels of execution.**
+
+![Figure 1 draft: BABS, one dataset x one app; mechababs, many studies x one pipeline](figures/fig1.png)
+
+Caption: (A) BABS runs one app over one dataset as one ephemeral job per subject or session, each a datalad run of the app's container wrapped by con-duct, merged into one derivative. (B) mechababs runs one BABS run per study × pipeline stage, from one agreed set of app configurations, adding comparable derivatives to each study; dashed: not yet published.
+
+**Figure 2 (draft): a BIDS study and one derivative it gained.**
+
+![Figure 2 draft: a BIDS study and its derivative](figures/fig2.png)
+
+Caption: Real trees from the pipeline outputs for OpenNeuro ds000001 with FreeSurfer-8.2.0. Gray bands are DataLad subdatasets.
+
+## References
+
+Numbered in order of first citation, as AMA requires.
+
+1. Markiewicz CJ, Gorgolewski KJ, Feingold F, et al. The OpenNeuro resource for sharing of neuroscience data. eLife. 2021;10:e71774. doi:10.7554/eLife.71774
+2. Macdonald A, Baker CC, To I, Halchenko YO. STAMPED principles for reproducible research objects. MetaArXiv. Preprint posted online May 26, 2026. doi:10.31222/osf.io/f3h82_v1
+3. Halchenko YO, Meyer K, Poldrack B, et al. DataLad: distributed system for joint management of code, data, and their relationship. J Open Source Softw. 2021;6(63):3262. doi:10.21105/joss.03262
+4. Zhao C, Jarecka D, Covitz S, et al. A reproducible and generalizable software workflow for analysis of large-scale neuroimaging data collections using BIDS Apps. Imaging Neurosci. 2024;2:imag-2-00074. doi:10.1162/imag_a_00074
+5. Wagner AS, Waite LK, Wierzba M, et al. FAIRly big: a framework for computationally reproducible processing of large-scale data. Sci Data. 2022;9(1):80. doi:10.1038/s41597-022-01163-2
+
